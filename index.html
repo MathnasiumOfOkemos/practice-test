@@ -1,10 +1,766 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Math Self-Assessment</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Instructor Practice Self-Assessment</title>
+
+  <!-- KaTeX for textbook-quality math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    h1, h2, h3 { margin-top: 0; color: var(--text); }
+    h1 { font-size: 1.6rem; margin-bottom: 12px; }
+    h2 { font-size: 1.35rem; margin-bottom: 12px; }
+    p, li { color: var(--muted); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    /* Top bar during digital test */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .timer-box {
+      font-variant-numeric: tabular-nums;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: var(--primary);
+    }
+
+    /* Question & 8 Multiple Choice Bubbles */
+    .question-prompt {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding: 16px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 560px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .container { padding: 20px; }
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--text);
+    }
+    .option-label:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+    .option-label.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .option-label input[type="radio"] {
+      display: none;
+    }
+    .bubble {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+    .option-label.selected .bubble {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Buttons & Inputs */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    button, .btn-link {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.15s ease;
+    }
+    button:hover, .btn-link:hover { background: var(--primary-hover); }
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    input[type="text"], input[type="email"], input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    /* Callout & Result Cards */
+    .callout {
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 5px solid var(--primary);
+      background: #f1f5f9;
+    }
+    .callout.pass {
+      background: var(--success-bg);
+      border-left-color: var(--success-border);
+    }
+    .callout.below {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+    .score-display {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .stat-card {
+      flex: 1;
+      min-width: 140px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-card .val {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .stat-card .lbl {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .share-card {
+      margin-top: 28px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .radio-choice {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--text);
+      cursor: pointer;
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; margin-top: 80px;">
-  <h1>Math Practice Site is Live!</h1>
-  <p>Custom domain and GitHub Pages are connected.</p>
+<body>
+
+<div class="container">
+
+  <!-- SCREEN 1: Overview & Privacy Disclaimer (4b) -->
+  <div id="screen-welcome" class="screen active">
+    <span class="badge">Optional Self-Assessment</span>
+    <h1>Math Instructor Practice Self-Assessment</h1>
+    <p>Welcome! Before scheduling our in-person employment test, we strongly recommend taking this practice self-assessment.</p>
+    <ul>
+      <li><strong>Self-assessment only &amp; not required:</strong> Taking this practice version is completely optional.</li>
+      <li><strong>Representative difficulty:</strong> This assessment uses an abridged, non-identical structure compared to our official in-person test, but represents the same level of mathematical difficulty.</li>
+      <li><strong>100% Anonymous by default:</strong> No name or email is required to take this test. Everything runs privately in your browser so you can gauge whether scheduling the in-person test is worthwhile.</li>
+      <li><strong>Optional score sharing at the end:</strong> After viewing your score report, you will have the option to keep your results completely private, email a copy to yourself, or share your completion summary with our hiring team.</li>
+    </ul>
+    <div class="btn-row">
+      <button onclick="showScreen('screen-instructions')">Continue to Instructions &rarr;</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Test Instructions & Mode Choice (4c + 4d) -->
+  <div id="screen-instructions" class="screen">
+    <span class="badge">Before You Begin</span>
+    <h2>Assessment Instructions</h2>
+    <ul>
+      <li><strong>No calculators:</strong> Do not use a calculator, phone, or computational aid.</li>
+      <li><strong>Simplify completely:</strong> Reduce all fractions to lowest terms and simplify radicals where applicable.</li>
+      <li><strong>Set aside uninterrupted time:</strong> Give yourself at least <strong>30 minutes of availability</strong> before proceeding.</li>
+      <li><strong>Materials needed:</strong> Have blank scrap paper and a pen or pencil ready before starting.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Choose how you would like to take the assessment:</strong>
+      <p style="margin-bottom:0;">The digital version presents questions one at a time with an automatic count-up timer and scores itself automatically. The printable version lets you print a PDF, time yourself, and grade it with a self-scoring guide.</p>
+    </div>
+
+    <div class="btn-row">
+      <button onclick="startDigitalTest()">Start Digital Assessment</button>
+      <button class="btn-secondary" onclick="showScreen('screen-print-download')">Use Printable PDF Version</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3A: Sequential Digital Questions (4e) -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <span id="question-counter">Question 1 of 6</span>
+      <span class="timer-box">Time Elapsed: <span id="timer-display">00:00</span></span>
+    </div>
+
+    <div id="question-prompt" class="question-prompt"></div>
+    <div id="options-container" class="options-grid"></div>
+
+    <div class="btn-row" style="justify-content: flex-end;">
+      <button id="next-btn" onclick="submitCurrentQuestion()" disabled>Next Question &rarr;</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3B-1: Print Version Download (4f) -->
+  <div id="screen-print-download" class="screen">
+    <span class="badge">Printable Path — Step 1 of 2</span>
+    <h2>Download &amp; Take the Practice Test</h2>
+    <p>Follow these steps to complete the paper version:</p>
+    <ol style="color: var(--muted);">
+      <li>Download and print the practice assessment PDF below.</li>
+      <li>Set a stopwatch or count-up timer starting at <strong>00:00</strong> when you begin Question 1.</li>
+      <li>Work through all questions without a calculator. Note your total elapsed time when finished.</li>
+      <li>Return to this tab and click <strong>Proceed to Self-Scoring Guide</strong> below.</li>
+    </ol>
+
+    <div class="btn-row">
+      <a id="pdf-test-link" href="#" target="_blank" rel="noopener" class="btn-link">Download Practice Test (PDF)</a>
+      <button class="btn-secondary" onclick="showScreen('screen-print-score')">I've Finished — Proceed to Self-Scoring Guide &rarr;</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3B-2: Print Self-Scoring Guide & Manual Score Entry (4h) -->
+  <div id="screen-print-score" class="screen">
+    <span class="badge">Printable Path — Step 2 of 2</span>
+    <h2>Score Your Assessment</h2>
+    <p>Download the Answer Key &amp; Self-Scoring Guide below to calculate your combined accuracy and time score.</p>
+
+    <div style="margin: 20px 0;">
+      <a id="pdf-key-link" href="#" target="_blank" rel="noopener" class="btn-link btn-secondary">Download Answer Key &amp; Self-Scoring Guide (PDF)</a>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin: 24px 0;" />
+
+    <label for="manual-score-input"><strong>Enter your final calculated score below to view your interpretation summary:</strong></label>
+    <input type="number" id="manual-score-input" placeholder="e.g. 85" step="any" />
+
+    <div class="btn-row">
+      <button onclick="submitPrintScore()">View Score Interpretation &rarr;</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Score Report & Optional Sharing (4g + 4i + Voluntary Opt-In) -->
+  <div id="screen-results" class="screen">
+    <span class="badge">Assessment Complete</span>
+    <h2>Your Self-Assessment Results</h2>
+
+    <div class="score-display">
+      <div class="stat-card">
+        <div class="val" id="res-final-score">--</div>
+        <div class="lbl">Final Score</div>
+      </div>
+      <div class="stat-card" id="card-accuracy">
+        <div class="val" id="res-accuracy">--</div>
+        <div class="lbl">Correct Answers</div>
+      </div>
+      <div class="stat-card" id="card-time">
+        <div class="val" id="res-time">--</div>
+        <div class="lbl">Elapsed Time</div>
+      </div>
+    </div>
+
+    <div id="interpretation-box" class="callout"></div>
+
+    <!-- Voluntary Post-Score Opt-In Box -->
+    <div class="share-card">
+      <h3 style="font-size:1.1rem; margin-bottom:6px;">Optional: Share or Save Your Score Report</h3>
+      <p style="margin-top:0; font-size:0.92rem;">
+        Your results have <strong>not</strong> been sent anywhere yet. Close this tab now to remain 100% anonymous, or choose an option below if you would like to share your results:
+      </p>
+
+      <div id="share-form">
+        <label class="radio-choice">
+          <input type="radio" name="shareMode" value="team" checked />
+          Share my score report with the <span class="company-name-span"></span> hiring team
+        </label>
+        <label class="radio-choice">
+          <input type="radio" name="shareMode" value="both" />
+          Share with the hiring team <strong>and</strong> email a copy to me
+        </label>
+        <label class="radio-choice">
+          <input type="radio" name="shareMode" value="self" />
+          Email a copy to myself only (do not report to <span class="company-name-span"></span>)
+        </label>
+
+        <div style="margin-top: 14px;">
+          <label for="applicant-name" style="font-size:0.9rem; font-weight:600;">Your Name (optional if entering email):</label>
+          <input type="text" id="applicant-name" placeholder="Jane Doe" />
+
+          <label for="applicant-email" style="font-size:0.9rem; font-weight:600;">Your Email Address:</label>
+          <input type="email" id="applicant-email" placeholder="jane@example.com" />
+        </div>
+
+        <button id="send-report-btn" onclick="sendVoluntaryReport()">Send Score Report</button>
+        <p id="share-status" style="margin-top:12px; font-weight:600; display:none;"></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // =========================================================================
+  // 1. CONFIGURATION — EDIT YOUR DETAILS, SCORING, AND QUESTIONS HERE
+  // =========================================================================
+  const CONFIG = {
+    companyName: "Mathnasium of Okemos",
+    contactPhone: "(517) 347-3200",
+    appsScriptUrl: "https://script.google.com/macros/s/AKfycbwqsCNdgZR7RXpuJcRriV-QBj5BhiZJHFQwIXJMkacgNULn2UAqWV41ZJkd4jOGekrlcQ/exec",
+
+    // Links to your printable PDFs (you can upload PDFs directly into your GitHub repo and put "practice-test.pdf" here)
+    printableTestPdfUrl: "practice-test.pdf",
+    scoringGuidePdfUrl: "self-scoring-guide.pdf",
+
+    // Scoring setup (easy to tweak once you finalize your exact formula!)
+    passingScore: 70,
+    pointsPerCorrectAnswer: 15, // e.g., 6 questions * 15 = 90 base points
+    targetMinutes: 30,          // e.g., bonus/penalty threshold
+    timeBonusOrPenaltyPerMin: 0,// Set to e.g. 1 to subtract 1 pt per minute over targetMinutes (currently flat 0 until you customize)
+
+    // 6 Placeholder Questions, each with 8 Multiple-Choice Options (A through H)
+    // Supports LaTeX math inside \\( ... \\) for inline or \\[ ... \\] for block equations!
+    questions: [
+      {
+        prompt: "Placeholder Question 1: Simplify the fraction \\( \\frac{36}{48} + \\frac{5}{12} \\) completely.",
+        options: [
+          "\\( \\frac{7}{6} \\)",
+          "\\( \\frac{41}{60} \\)",
+          "\\( \\frac{13}{12} \\)",
+          "\\( \\frac{5}{4} \\)",
+          "\\( \\frac{11}{12} \\)",
+          "\\( \\frac{14}{12} \\)",
+          "\\( 1 \\)",
+          "None of the above"
+        ],
+        correctIndex: 0 // 0 = A, 1 = B, 2 = C, 3 = D, 4 = E, 5 = F, 6 = G, 7 = H
+      },
+      {
+        prompt: "Placeholder Question 2: Solve for \\( x \\) when \\( 3(2x - 5) = 4x + 7 \\).",
+        options: [
+          "\\( x = 1 \\)",
+          "\\( x = 4 \\)",
+          "\\( x = 6 \\)",
+          "\\( x = 11 \\)",
+          "\\( x = -4 \\)",
+          "\\( x = -11 \\)",
+          "\\( x = \\frac{11}{5} \\)",
+          "No real solution"
+        ],
+        correctIndex: 3
+      },
+      {
+        prompt: "Placeholder Question 3: Factor and find the positive root of \\( x^2 - 5x - 24 = 0 \\).",
+        options: [
+          "\\( 3 \\)",
+          "\\( 4 \\)",
+          "\\( 6 \\)",
+          "\\( 8 \\)",
+          "\\( 12 \\)",
+          "\\( 24 \\)",
+          "\\( 5 \\)",
+          "None of the above"
+        ],
+        correctIndex: 3
+      },
+      {
+        prompt: "Placeholder Question 4: Simplify \\( \\sqrt{72} - \\sqrt{18} \\).",
+        options: [
+          "\\( \\sqrt{54} \\)",
+          "\\( 3\\sqrt{2} \\)",
+          "\\( 6\\sqrt{2} \\)",
+          "\\( 9\\sqrt{2} \\)",
+          "\\( 2\\sqrt{3} \\)",
+          "\\( 3\\sqrt{6} \\)",
+          "\\( 6 \\)",
+          "None of the above"
+        ],
+        correctIndex: 1
+      },
+      {
+        prompt: "Placeholder Question 5: If \\( f(x) = 2x^2 - 3x + 1 \\), evaluate \\( f(-2) \\).",
+        options: [
+          "\\( -13 \\)",
+          "\\( -3 \\)",
+          "\\( 3 \\)",
+          "\\( 11 \\)",
+          "\\( 15 \\)",
+          "\\( 17 \\)",
+          "\\( 9 \\)",
+          "None of the above"
+        ],
+        correctIndex: 4
+      },
+      {
+        prompt: "Placeholder Question 6: Find the slope of the line perpendicular to \\( 4x - 6y = 12 \\).",
+        options: [
+          "\\( \\frac{2}{3} \\)",
+          "\\( -\\frac{2}{3} \\)",
+          "\\( \\frac{3}{2} \\)",
+          "\\( -\\frac{3}{2} \\)",
+          "\\( 4 \\)",
+          "\\( -6 \\)",
+          "\\( -\\frac{1}{4} \\)",
+          "Undefined"
+        ],
+        correctIndex: 3
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 2. APPLICATION STATE & LOGIC
+  // =========================================================================
+  const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  let currentQuestionIdx = 0;
+  let selectedOptionIdx = null;
+  let startTimeMs = null;
+  let timerInterval = null;
+  let elapsedSeconds = 0;
+
+  let resultPayload = {
+    mode: "digital",
+    finalScore: 0,
+    passingScore: CONFIG.passingScore,
+    passed: false,
+    rawCorrect: null,
+    totalQuestions: CONFIG.questions.length,
+    elapsedSeconds: null,
+    formattedTime: null,
+    summaryMessage: "",
+    qaReport: []
+  };
+
+  // Initialize static links and company labels
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("pdf-test-link").href = CONFIG.printableTestPdfUrl;
+    document.getElementById("pdf-key-link").href = CONFIG.scoringGuidePdfUrl;
+    document.querySelectorAll(".company-name-span").forEach(el => {
+      el.textContent = CONFIG.companyName;
+    });
+  });
+
+  function renderMath(element) {
+    if (window.renderMathInElement) {
+      renderMathInElement(element, {
+        delimiters: [
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false }
+        ]
+      });
+    }
+  }
+
+  function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const target = document.getElementById(screenId);
+    target.classList.add("active");
+    window.scrollTo(0, 0);
+    renderMath(target);
+  }
+
+  function formatSeconds(sec) {
+    const mins = Math.floor(sec / 60);
+    const rem = sec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  }
+
+  // --- Digital Assessment Flow ---
+  function startDigitalTest() {
+    resultPayload.mode = "digital";
+    resultPayload.qaReport = [];
+    currentQuestionIdx = 0;
+    startTimeMs = Date.now();
+    elapsedSeconds = 0;
+    document.getElementById("timer-display").textContent = "00:00";
+
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      elapsedSeconds = Math.floor((Date.now() - startTimeMs) / 1000);
+      document.getElementById("timer-display").textContent = formatSeconds(elapsedSeconds);
+    }, 500);
+
+    loadQuestion(0);
+    showScreen("screen-quiz");
+  }
+
+  function loadQuestion(index) {
+    selectedOptionIdx = null;
+    const q = CONFIG.questions[index];
+    const total = CONFIG.questions.length;
+
+    document.getElementById("question-counter").textContent = `Question ${index + 1} of ${total}`;
+    document.getElementById("question-prompt").innerHTML = q.prompt;
+
+    const container = document.getElementById("options-container");
+    container.innerHTML = "";
+
+    q.options.forEach((optText, optIdx) => {
+      const letter = LETTERS[optIdx] || String(optIdx + 1);
+      const label = document.createElement("label");
+      label.className = "option-label";
+      label.innerHTML = `
+        <input type="radio" name="mcq" value="${optIdx}" />
+        <span class="bubble">${letter}</span>
+        <span class="opt-text">${optText}</span>
+      `;
+      label.addEventListener("click", () => {
+        document.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
+        label.classList.add("selected");
+        selectedOptionIdx = optIdx;
+        document.getElementById("next-btn").disabled = false;
+      });
+      container.appendChild(label);
+    });
+
+    const nextBtn = document.getElementById("next-btn");
+    nextBtn.disabled = true;
+    nextBtn.textContent = (index === total - 1) ? "Finish & View Score \u2192" : "Next Question \u2192";
+
+    renderMath(document.getElementById("screen-quiz"));
+  }
+
+  function submitCurrentQuestion() {
+    if (selectedOptionIdx === null) return;
+
+    const q = CONFIG.questions[currentQuestionIdx];
+    const isCorrect = (selectedOptionIdx === q.correctIndex);
+
+    resultPayload.qaReport.push({
+      number: currentQuestionIdx + 1,
+      selectedIndex: selectedOptionIdx,
+      selectedLabel: LETTERS[selectedOptionIdx],
+      correctIndex: q.correctIndex,
+      correctLabel: LETTERS[q.correctIndex],
+      isCorrect: isCorrect
+    });
+
+    currentQuestionIdx++;
+    if (currentQuestionIdx < CONFIG.questions.length) {
+      loadQuestion(currentQuestionIdx);
+    } else {
+      finishDigitalTest();
+    }
+  }
+
+  // Custom scoring formula function — easy to modify later!
+  function calculateDigitalScore(correctCount, totalSeconds) {
+    const basePoints = correctCount * CONFIG.pointsPerCorrectAnswer;
+    const elapsedMinutes = totalSeconds / 60;
+    const overMinutes = Math.max(0, elapsedMinutes - CONFIG.targetMinutes);
+    const timePenalty = Math.round(overMinutes * CONFIG.timeBonusOrPenaltyPerMin);
+    return Math.max(0, basePoints - timePenalty);
+  }
+
+  function finishDigitalTest() {
+    clearInterval(timerInterval);
+    elapsedSeconds = Math.floor((Date.now() - startTimeMs) / 1000);
+
+    const correctCount = resultPayload.qaReport.filter(r => r.isCorrect).length;
+    const finalScore = calculateDigitalScore(correctCount, elapsedSeconds);
+
+    resultPayload.rawCorrect = correctCount;
+    resultPayload.elapsedSeconds = elapsedSeconds;
+    resultPayload.formattedTime = formatSeconds(elapsedSeconds);
+    resultPayload.finalScore = finalScore;
+    resultPayload.passed = (finalScore >= CONFIG.passingScore);
+
+    displayResultsScreen();
+  }
+
+  // --- Print Assessment Flow ---
+  function submitPrintScore() {
+    const rawVal = document.getElementById("manual-score-input").value.trim();
+    if (rawVal === "" || isNaN(Number(rawVal))) {
+      alert("Please enter your numerical score from the self-scoring guide.");
+      return;
+    }
+    const score = Number(rawVal);
+    resultPayload.mode = "print";
+    resultPayload.finalScore = score;
+    resultPayload.passed = (score >= CONFIG.passingScore);
+    resultPayload.rawCorrect = null;
+    resultPayload.elapsedSeconds = null;
+    resultPayload.formattedTime = null;
+    resultPayload.qaReport = [];
+
+    displayResultsScreen();
+  }
+
+  // --- Shared Final Results Screen ---
+  function displayResultsScreen() {
+    document.getElementById("res-final-score").textContent = resultPayload.finalScore;
+
+    if (resultPayload.mode === "digital") {
+      document.getElementById("card-accuracy").style.display = "block";
+      document.getElementById("card-time").style.display = "block";
+      document.getElementById("res-accuracy").textContent = `${resultPayload.rawCorrect} / ${resultPayload.totalQuestions}`;
+      document.getElementById("res-time").textContent = resultPayload.formattedTime;
+    } else {
+      document.getElementById("card-accuracy").style.display = "none";
+      document.getElementById("card-time").style.display = "none";
+    }
+
+    const interpBox = document.getElementById("interpretation-box");
+    if (resultPayload.passed) {
+      interpBox.className = "callout pass";
+      resultPayload.summaryMessage = `Your score was ${resultPayload.finalScore} (at or above our benchmark of ${CONFIG.passingScore}), so you are likely a qualified applicant! Schedule the in-person test by calling or texting ${CONFIG.contactPhone}.`;
+    } else {
+      interpBox.className = "callout below";
+      resultPayload.summaryMessage = `${CONFIG.passingScore} is generally the minimum score we expect from qualified applicants, and your score was ${resultPayload.finalScore}. You are still welcome to schedule the in-person test by calling or texting ${CONFIG.contactPhone}, though it may prove challenging.`;
+    }
+    interpBox.innerHTML = `<strong>Score Interpretation:</strong><p style="margin:8px 0 0; color:var(--text);">${resultPayload.summaryMessage}</p>`;
+
+    showScreen("screen-results");
+  }
+
+  // --- Voluntary Post-Score Submission to Google Apps Script ---
+  async function sendVoluntaryReport() {
+    const shareMode = document.querySelector('input[name="shareMode"]:checked').value;
+    const name = document.getElementById("applicant-name").value.trim();
+    const email = document.getElementById("applicant-email").value.trim();
+    const statusEl = document.getElementById("share-status");
+    const btn = document.getElementById("send-report-btn");
+
+    if ((shareMode === "self" || shareMode === "both") && !email) {
+      alert("Please enter your email address so we can send your copy.");
+      return;
+    }
+    if (shareMode === "team" && !name && !email) {
+      alert("Please enter your name or email address so our hiring team knows who completed the assessment.");
+      return;
+    }
+    if (CONFIG.appsScriptUrl.includes("PASTE_YOUR_GOOGLE")) {
+      alert("Setup note: Paste your deployed Google Apps Script Web App URL into CONFIG.appsScriptUrl inside index.html.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    statusEl.style.display = "none";
+
+    const payloadToSend = {
+      ...resultPayload,
+      shareMode: shareMode,
+      applicantName: name,
+      applicantEmail: email
+    };
+
+    try {
+      // text/plain avoids CORS preflight issues with Google Apps Script Web Apps
+      await fetch(CONFIG.appsScriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payloadToSend)
+      });
+
+      statusEl.style.display = "block";
+      statusEl.style.color = "#047857";
+      statusEl.textContent = "Sent! Your score summary has been delivered.";
+      btn.textContent = "Sent";
+    } catch (err) {
+      statusEl.style.display = "block";
+      statusEl.style.color = "#b91c1c";
+      statusEl.textContent = "There was a network issue sending your report. Please try again.";
+      btn.disabled = false;
+      btn.textContent = "Send Score Report";
+    }
+  }
+</script>
+
 </body>
 </html>
