@@ -9,6 +9,11 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2" />
 
+  <!-- Google Fonts: Inter (400 regular, 600 back-button, 700 bold) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
   <!-- KaTeX for textbook-quality math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -31,20 +36,22 @@
     }
     * { box-sizing: border-box; }
     html {
-      /* 35% larger than standard 16px base -> 21.6px */
-      font-size: 21.6px;
+      font-size: 18px;
     }
     body {
       margin: 0;
-      font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
       background: var(--bg);
       color: var(--structure);
-      /* 20% tighter than previous 1.6 line-height -> 1.28 */
       line-height: 1.28;
       padding: 24px 16px 48px;
     }
+    strong, b {
+      font-weight: 700;
+    }
     .container {
-      max-width: 880px;
+      max-width: 840px;
       width: 100%;
       margin: 0 auto;
       background: var(--card);
@@ -59,14 +66,15 @@
     h1, h2, h3 {
       margin-top: 0;
       color: var(--structure);
-      line-height: 1.18;
+      font-weight: 700;
+      line-height: 1.2;
     }
-    h1 { font-size: 1.45rem; margin-bottom: 12px; }
-    h2 { font-size: 1.3rem; margin-bottom: 12px; }
-    h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    h1 { font-size: 1.5rem; margin-bottom: 12px; }
+    h2 { font-size: 1.35rem; margin-bottom: 12px; }
+    h3 { font-size: 1.1rem; margin-bottom: 8px; }
     p, li { color: var(--structure); }
     p { margin: 0 0 12px; }
-    ul, ol { padding-left: 26px; margin: 0 0 14px; }
+    ul, ol { padding-left: 24px; margin: 0 0 14px; }
     li { margin-bottom: 8px; }
 
     /* Flex layout inside constant-height container keeps bottom buttons pinned consistently */
@@ -90,7 +98,7 @@
       color: var(--structure);
       border: 1.5px solid var(--structure);
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       letter-spacing: 0.01em;
       padding: 4px 12px;
       border-radius: 999px;
@@ -107,7 +115,7 @@
       margin-bottom: 16px;
       border-bottom: 2px solid var(--structure);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
     .timer-box {
       font-variant-numeric: tabular-nums;
@@ -120,7 +128,7 @@
 
     /* Question & 8 multiple choice bubbles */
     .question-prompt {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--structure);
       margin-bottom: 18px;
       padding: 14px 16px;
@@ -135,7 +143,7 @@
       margin-bottom: 20px;
     }
     @media (max-width: 640px) {
-      html { font-size: 18.5px; }
+      html { font-size: 16.5px; }
       .options-grid { grid-template-columns: 1fr; }
       .container { padding: 20px; }
     }
@@ -164,15 +172,15 @@
       display: none;
     }
     .bubble {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 2px solid var(--structure);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       flex-shrink: 0;
       color: var(--structure);
       background: #FFFFFF;
@@ -207,7 +215,7 @@
       color: #FFFFFF;
       border: 2px solid var(--main);
       padding: 10px 18px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       line-height: 1.2;
       font-weight: 700;
       border-radius: 8px;
@@ -253,7 +261,7 @@
       width: 100%;
       font-family: inherit;
       padding: 9px 12px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--structure);
       border: 2px solid var(--border);
       border-radius: 6px;
@@ -299,14 +307,15 @@
       text-align: center;
     }
     .stat-card .val {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--main);
       line-height: 1.15;
     }
     .stat-card .lbl {
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--structure);
       margin-top: 4px;
     }
@@ -468,16 +477,16 @@
       <!-- Voluntary post-score opt-in box (hiring team only) -->
       <div class="share-card">
         <h3>Optional: share your score with <span class="company-name-span"></span></h3>
-        <p style="font-size:0.9rem;">
+        <p style="font-size:0.92rem;">
           Your results have <strong>not</strong> been sent anywhere. Close this tab now to keep your score completely anonymous, or enter your details below if you would like to share this report with the hiring team at <span class="company-name-span"></span>.
         </p>
 
         <div id="share-form">
           <div style="margin-top: 10px;">
-            <label for="applicant-name" style="font-size:0.88rem; font-weight:700;">Your name (optional if entering email):</label>
+            <label for="applicant-name" style="font-size:0.9rem; font-weight:700;">Your name (optional if entering email):</label>
             <input type="text" id="applicant-name" placeholder="Jane Doe" />
 
-            <label for="applicant-email" style="font-size:0.88rem; font-weight:700;">Your email address (optional if entering name):</label>
+            <label for="applicant-email" style="font-size:0.9rem; font-weight:700;">Your email address (optional if entering name):</label>
             <input type="email" id="applicant-email" placeholder="jane@example.com" />
           </div>
 
@@ -538,9 +547,13 @@
     const recommendedMins = Math.max(5, Math.round((CONFIG.targetMinutes * 1.5) / 5) * 5);
     document.getElementById("recommended-time-span").textContent = recommendedMins;
 
-    // Wait briefly for KaTeX scripts to finish loading, then calibrate constant box height
+    // Wait for Inter web font + KaTeX scripts to load before measuring constant box height
     window.addEventListener("load", () => {
-      calibrateUniformBoxHeight();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(calibrateUniformBoxHeight);
+      } else {
+        calibrateUniformBoxHeight();
+      }
     });
 
     let resizeTimer = null;
@@ -557,7 +570,6 @@
     const screens = Array.from(document.querySelectorAll(".screen"));
     const currentlyActive = document.querySelector(".screen.active");
 
-    // Temporarily populate quiz & results screens with realistic worst-case content if empty
     const promptEl = document.getElementById("question-prompt");
     const optionsEl = document.getElementById("options-container");
     const interpEl = document.getElementById("interpretation-box");
@@ -567,7 +579,6 @@
     const savedInterp = interpEl.innerHTML;
     const savedInterpClass = interpEl.className;
 
-    // Find question with longest combined text to size the quiz screen accurately
     if (CONFIG.questions.length > 0 && optionsEl.children.length === 0) {
       let longestQ = CONFIG.questions[0];
       let maxLen = 0;
@@ -593,7 +604,6 @@
       interpEl.innerHTML = `<strong>Score interpretation:</strong><p style="margin:8px 0 0;">${CONFIG.passingScore} is generally the minimum score we expect from qualified applicants, and your score was 0. You are still welcome to schedule the in-person test by calling or texting ${CONFIG.contactPhone}, though it may prove challenging.</p>`;
     }
 
-    // Unlock height to measure natural height of each screen
     container.style.minHeight = "0px";
     const style = window.getComputedStyle(container);
     const verticalChrome =
@@ -615,7 +625,6 @@
       screen.classList.remove("active");
     });
 
-    // Restore original screen and temporary DOM contents
     promptEl.innerHTML = savedPrompt;
     optionsEl.innerHTML = savedOptions;
     interpEl.innerHTML = savedInterp;
@@ -625,7 +634,6 @@
       currentlyActive.classList.add("active");
     }
 
-    // Apply max needed height + 10%
     const targetHeight = Math.ceil(maxScreenHeight * 1.10);
     container.style.minHeight = `${targetHeight}px`;
   }
