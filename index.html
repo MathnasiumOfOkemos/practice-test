@@ -51,7 +51,7 @@
       font-weight: 700;
     }
     .container {
-      max-width: 840px;
+      max-width: 860px;
       width: 100%;
       margin: 0 auto;
       background: var(--card);
@@ -71,7 +71,7 @@
     }
     h1 { font-size: 1.5rem; margin-bottom: 12px; }
     h2 { font-size: 1.35rem; margin-bottom: 12px; }
-    h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    h3 { font-size: 1.05rem; margin-bottom: 6px; }
     p, li { color: var(--structure); }
     p { margin: 0 0 12px; }
     ul, ol { padding-left: 24px; margin: 0 0 14px; }
@@ -141,11 +141,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-bottom: 20px;
-    }
-    @media (max-width: 640px) {
-      html { font-size: 16.5px; }
-      .options-grid { grid-template-columns: 1fr; }
-      .container { padding: 20px; }
     }
     .option-label {
       display: flex;
@@ -257,7 +252,7 @@
       color: var(--structure);
     }
 
-    input[type="text"], input[type="email"], input[type="number"] {
+    input[type="text"], input[type="number"] {
       width: 100%;
       font-family: inherit;
       padding: 9px 12px;
@@ -265,67 +260,140 @@
       color: var(--structure);
       border: 2px solid var(--border);
       border-radius: 6px;
-      margin-top: 5px;
-      margin-bottom: 12px;
+      margin-top: 4px;
+      margin-bottom: 10px;
     }
-    input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus {
+    input[type="text"]:focus, input[type="number"]:focus {
       outline: none;
       border-color: var(--main);
     }
 
-    /* Callout & result cards */
+    /* Callouts & 4-pane score display */
     .callout {
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-radius: 8px;
-      margin: 16px 0;
+      margin: 14px 0;
       border: 1.5px solid var(--structure);
       border-left: 7px solid var(--main);
       background: var(--surface);
     }
-    .callout.pass {
+    .callout.tier-strong {
       background: #FFFDF0;
       border-left-color: var(--structure);
       box-shadow: inset 0 0 0 2px var(--accent);
     }
-    .callout.below {
+    .callout.tier-borderline {
+      background: var(--surface);
+      border-left-color: var(--main);
+    }
+    .callout.tier-below {
       background: #FDF2F2;
       border-left-color: var(--highlight);
     }
+
     .score-display {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
       margin: 12px 0;
     }
     .stat-card {
-      flex: 1;
-      min-width: 140px;
       background: var(--surface);
       border: 2px solid var(--structure);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 10px 8px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .stat-card .val {
-      font-size: 1.5rem;
+      font-size: 1.25rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--main);
       line-height: 1.15;
     }
     .stat-card .lbl {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--structure);
       margin-top: 4px;
     }
-    .share-card {
-      margin-top: 18px;
-      margin-bottom: 16px;
-      padding: 16px 18px;
+
+    /* Action boxes on results screen */
+    .action-card {
+      margin-top: 14px;
+      padding: 14px 16px;
       border: 2px solid var(--structure);
       border-radius: 10px;
       background: var(--surface);
+    }
+    .inline-share-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .inline-share-row input[type="text"] {
+      margin: 0;
+      flex: 1;
+    }
+
+    /* Scoring details screen */
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .detail-item {
+      border: 1.5px solid var(--structure);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--surface);
+    }
+    .detail-item.full-credit {
+      border-left: 6px solid var(--structure);
+      background: #FFFDF0;
+    }
+    .detail-item.partial-credit {
+      border-left: 6px solid var(--main);
+    }
+    .detail-item.zero-credit {
+      border-left: 6px solid var(--highlight);
+      background: #FDF2F2;
+    }
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+    .detail-points {
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--structure);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .detail-feedback {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 680px) {
+      html { font-size: 16.5px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .score-display { grid-template-columns: 1fr 1fr; }
+      .inline-share-row { flex-direction: column; align-items: stretch; }
+      .container { padding: 20px; }
     }
   </style>
 </head>
@@ -431,7 +499,7 @@
     <div class="screen-body">
       <span class="badge">Printable PDFs — step 2 of 2</span>
       <h2>Score your assessment</h2>
-      <p>Download the answer key and self-scoring guide below to calculate your final score.</p>
+      <p>Download the answer key and self-scoring guide below to calculate your final score (out of <span id="print-max-points-span">6</span>).</p>
 
       <div style="margin: 18px 0;">
         <a id="pdf-key-link" href="#" target="_blank" rel="noopener" class="btn-link btn-secondary">Download answer key and self-scoring guide (PDF)</a>
@@ -439,8 +507,8 @@
 
       <hr style="border:none; border-top:1.5px solid var(--border); margin: 20px 0;" />
 
-      <label for="manual-score-input"><strong>Enter your final calculated score below:</strong></label>
-      <input type="number" id="manual-score-input" placeholder="e.g. 85" step="any" />
+      <label for="manual-score-input"><strong>Enter your final calculated score (0 to <span class="print-max-inline">6</span>) below:</strong></label>
+      <input type="number" id="manual-score-input" placeholder="e.g. 4.5" step="0.25" min="0" />
     </div>
 
     <div class="btn-row">
@@ -451,60 +519,82 @@
     </div>
   </div>
 
-  <!-- SCREEN 4: Score report & optional sharing with hiring team -->
+  <!-- SCREEN 4: Results, share box, and application box -->
   <div id="screen-results" class="screen">
     <div class="screen-body">
-      <span class="badge">Assessment complete</span>
-      <h2>Your self-assessment results</h2>
+      <span class="badge">Practice test complete</span>
+      <h2>Your results</h2>
 
       <div class="score-display">
         <div class="stat-card">
-          <div class="val" id="res-final-score">--</div>
-          <div class="lbl">Final score</div>
-        </div>
-        <div class="stat-card" id="card-accuracy">
-          <div class="val" id="res-accuracy">--</div>
+          <div class="val" id="res-correct">--</div>
           <div class="lbl">Correct answers</div>
         </div>
-        <div class="stat-card" id="card-time">
-          <div class="val" id="res-time">--</div>
-          <div class="lbl">Elapsed time</div>
+        <div class="stat-card">
+          <div class="val" id="res-partial">--</div>
+          <div class="lbl">Partial credit</div>
+        </div>
+        <div class="stat-card">
+          <div class="val" id="res-penalty">--</div>
+          <div class="lbl">Time penalty</div>
+        </div>
+        <div class="stat-card">
+          <div class="val" id="res-score">--</div>
+          <div class="lbl">Score</div>
         </div>
       </div>
 
       <div id="interpretation-box" class="callout"></div>
 
-      <!-- Voluntary post-score opt-in box (hiring team only) -->
-      <div class="share-card">
-        <h3>Optional: share your score with <span class="company-name-span"></span></h3>
-        <p style="font-size:0.92rem;">
-          Your results have <strong>not</strong> been sent anywhere. Close this tab now to keep your score completely anonymous, or enter your details below if you would like to share this report with the hiring team at <span class="company-name-span"></span>.
+      <!-- Box 1: Optional score sharing -->
+      <div class="action-card">
+        <h3>Optional: Share your score with <span class="company-name-span"></span></h3>
+        <p style="font-size:0.9rem; margin-bottom:8px;">
+          If you would like to share these results directly to the hiring team at <span class="company-name-span"></span>, type your name below, and click "Submit." Since this test was anonymous, if you would prefer to not share your results, simply close this tab without submitting.
         </p>
 
-        <div id="share-form">
-          <div style="margin-top: 10px;">
-            <label for="applicant-name" style="font-size:0.9rem; font-weight:700;">Your name (optional if entering email):</label>
-            <input type="text" id="applicant-name" placeholder="Jane Doe" />
-
-            <label for="applicant-email" style="font-size:0.9rem; font-weight:700;">Your email address (optional if entering name):</label>
-            <input type="email" id="applicant-email" placeholder="jane@example.com" />
-          </div>
-
-          <button id="send-report-btn" onclick="sendVoluntaryReport()">Share score with hiring team</button>
-          <p id="share-status" style="margin-top:10px; margin-bottom:0; font-weight:700; display:none;"></p>
+        <label for="applicant-name" style="font-size:0.86rem; font-weight:700;">Full name</label>
+        <div class="inline-share-row">
+          <input type="text" id="applicant-name" placeholder="Full name" />
+          <button id="send-report-btn" onclick="sendVoluntaryReport()">Submit</button>
         </div>
+      </div>
+
+      <!-- Box 2: Optional application link -->
+      <div class="action-card" style="margin-bottom: 16px;">
+        <h3>Optional: Apply for the instructor position</h3>
+        <p style="font-size:0.9rem; margin-bottom:10px;">
+          If you would like to be contacted about scheduling an in-person test, please submit an application (if you have not already done so).
+        </p>
+        <a id="apply-form-link" href="#" target="_blank" rel="noopener" class="btn-link btn-secondary">Open application form &nearr;</a>
       </div>
     </div>
 
     <div class="btn-row">
       <button class="btn-back" onclick="goBackFromResults()">&larr; Back</button>
+      <div class="btn-group-right">
+        <button onclick="showScreen('screen-scoring-details')">Scoring details &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: Scoring details & per-answer feedback -->
+  <div id="screen-scoring-details" class="screen">
+    <div class="screen-body">
+      <span class="badge">Breakdown and feedback</span>
+      <h2>Scoring details</h2>
+      <div id="timing-summary-callout" class="callout" style="margin-top:0;"></div>
+      <div id="details-container" class="details-list"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="showScreen('screen-results')">&larr; Back</button>
     </div>
   </div>
 
 </div>
 
 <script>
-  // Merge external files into internal CONFIG object
   const CONFIG = {
     ...(window.APP_CONFIG || {}),
     questions: window.ASSESSMENT_QUESTIONS || []
@@ -519,16 +609,24 @@
 
   let resultPayload = {
     mode: "digital",
-    finalScore: 0,
-    passingScore: CONFIG.passingScore,
-    passed: false,
-    rawCorrect: null,
     totalQuestions: CONFIG.questions.length,
+    rawCorrect: 0,
+    partialCredit: 0,
+    timePenalty: 0,
+    finalScore: 0,
+    scorePercent: 0,
+    tier: "below",
     elapsedSeconds: null,
     formattedTime: null,
     summaryMessage: "",
     qaReport: []
   };
+
+  // Formats decimals cleanly (e.g., 3.5 -> "3.5", 1.25 -> "1.25", 4.0 -> "4")
+  function fmtNum(num) {
+    const rounded = Math.round(num * 100) / 100;
+    return Number(rounded.toFixed(2)).toString();
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     if (!window.APP_CONFIG || !window.ASSESSMENT_QUESTIONS) {
@@ -536,18 +634,23 @@
       return;
     }
 
+    const totalQ = CONFIG.questions.length || 6;
     document.getElementById("pdf-test-link").href = CONFIG.printableTestPdfUrl;
     document.getElementById("pdf-key-link").href = CONFIG.scoringGuidePdfUrl;
+    document.getElementById("apply-form-link").href = CONFIG.applicationFormUrl || "#";
+    document.getElementById("print-max-points-span").textContent = totalQ;
+    document.querySelectorAll(".print-max-inline").forEach(el => { el.textContent = totalQ; });
+    document.getElementById("manual-score-input").max = totalQ;
 
     document.querySelectorAll(".company-name-span").forEach(el => {
       el.textContent = CONFIG.companyName;
     });
 
-    // (targetMinutes * 1.5) rounded to the nearest 5 minutes
+    // (targetMinutes * 1.5) rounded to nearest 5 minutes
     const recommendedMins = Math.max(5, Math.round((CONFIG.targetMinutes * 1.5) / 5) * 5);
     document.getElementById("recommended-time-span").textContent = recommendedMins;
 
-    // Wait for Inter web font + KaTeX scripts to load before measuring constant box height
+    // Calibrate constant box height once fonts & KaTeX finish loading
     window.addEventListener("load", () => {
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(calibrateUniformBoxHeight);
@@ -563,11 +666,19 @@
     });
   });
 
-  // Measures every screen (including longest question & full results view), adds 10%,
-  // and locks .container to a constant height so the box never shifts size between pages.
+  // Measures all screens (excluding the multi-question scrollable scoring-details review if taller,
+  // or measuring standard screens cleanly) and adds 10% so main workflow screens stay identical in size.
   function calibrateUniformBoxHeight() {
     const container = document.getElementById("app-container");
-    const screens = Array.from(document.querySelectorAll(".screen"));
+    const coreScreens = [
+      document.getElementById("screen-welcome"),
+      document.getElementById("screen-instructions"),
+      document.getElementById("screen-quiz"),
+      document.getElementById("screen-print-download"),
+      document.getElementById("screen-print-score"),
+      document.getElementById("screen-results")
+    ];
+    const allScreens = Array.from(document.querySelectorAll(".screen"));
     const currentlyActive = document.querySelector(".screen.active");
 
     const promptEl = document.getElementById("question-prompt");
@@ -583,25 +694,29 @@
       let longestQ = CONFIG.questions[0];
       let maxLen = 0;
       CONFIG.questions.forEach(q => {
-        const len = (q.prompt || "").length + (q.options || []).join("").length;
+        const optTexts = (q.options || []).map(o => typeof o === "string" ? o : (o.text || "")).join("");
+        const len = (q.prompt || "").length + optTexts.length;
         if (len > maxLen) {
           maxLen = len;
           longestQ = q;
         }
       });
       promptEl.innerHTML = longestQ.prompt;
-      optionsEl.innerHTML = longestQ.options.map((opt, i) => `
-        <label class="option-label">
-          <span class="bubble">${LETTERS[i] || i + 1}</span>
-          <span class="opt-text">${opt}</span>
-        </label>
-      `).join("");
+      optionsEl.innerHTML = longestQ.options.map((opt, i) => {
+        const txt = typeof opt === "string" ? opt : opt.text;
+        return `
+          <label class="option-label">
+            <span class="bubble">${LETTERS[i] || i + 1}</span>
+            <span class="opt-text">${txt}</span>
+          </label>
+        `;
+      }).join("");
       renderMath(document.getElementById("screen-quiz"));
     }
 
     if (!savedInterp) {
-      interpEl.className = "callout below";
-      interpEl.innerHTML = `<strong>Score interpretation:</strong><p style="margin:8px 0 0;">${CONFIG.passingScore} is generally the minimum score we expect from qualified applicants, and your score was 0. You are still welcome to schedule the in-person test by calling or texting ${CONFIG.contactPhone}, though it may prove challenging.</p>`;
+      interpEl.className = "callout tier-borderline";
+      interpEl.innerHTML = `<strong>Score interpretation:</strong><p style="margin:6px 0 0;">Your score falls near our target range, making this result too close to call on its own. While the proctored in-person test may prove challenging, taking it would still be worthwhile if you would like a definitive answer. If interested, please submit an application using the link below (we also recommend sharing your score).</p>`;
     }
 
     container.style.minHeight = "0px";
@@ -613,9 +728,9 @@
       parseFloat(style.borderBottomWidth);
 
     let maxScreenHeight = 0;
-    screens.forEach(s => s.classList.remove("active"));
+    allScreens.forEach(s => s.classList.remove("active"));
 
-    screens.forEach(screen => {
+    coreScreens.forEach(screen => {
       screen.classList.add("active");
       renderMath(screen);
       const needed = screen.scrollHeight + verticalChrome;
@@ -711,7 +826,8 @@
     const container = document.getElementById("options-container");
     container.innerHTML = "";
 
-    q.options.forEach((optText, optIdx) => {
+    q.options.forEach((optObj, optIdx) => {
+      const optText = typeof optObj === "string" ? optObj : optObj.text;
       const letter = LETTERS[optIdx] || String(optIdx + 1);
       const label = document.createElement("label");
       label.className = "option-label" + (savedSelection === optIdx ? " selected" : "");
@@ -768,107 +884,219 @@
     }
   }
 
-  function calculateDigitalScore(correctCount, totalSeconds) {
-    const basePoints = correctCount * CONFIG.pointsPerCorrectAnswer;
-    const elapsedMinutes = totalSeconds / 60;
-    const overMinutes = Math.max(0, elapsedMinutes - CONFIG.targetMinutes);
-    const timePenalty = Math.round(overMinutes * CONFIG.timeBonusOrPenaltyPerMin);
-    return Math.max(0, basePoints - timePenalty);
+  // Rounds any value to the nearest 0.25 increment
+  function roundToQuarter(val) {
+    return Math.round(val * 4) / 4;
   }
 
   function finishDigitalTest() {
     stopTimer();
+    const totalQ = CONFIG.questions.length;
+
+    let rawCorrect = 0;
+    let partialCredit = 0;
 
     resultPayload.qaReport = CONFIG.questions.map((q, idx) => {
-      const sel = userSelections[idx];
+      const selIdx = userSelections[idx];
+      const chosenOpt = q.options[selIdx];
+      const pts = Number(chosenOpt.points || 0);
+
+      const fullCreditIdx = q.options.findIndex(o => Number(o.points) === 1);
+      const fullCreditOpt = fullCreditIdx >= 0 ? q.options[fullCreditIdx] : null;
+
+      if (pts >= 1) {
+        rawCorrect += 1;
+      } else if (pts > 0) {
+        partialCredit += pts;
+      }
+
       return {
         number: idx + 1,
-        selectedIndex: sel,
-        selectedLabel: LETTERS[sel],
-        correctIndex: q.correctIndex,
-        correctLabel: LETTERS[q.correctIndex],
-        isCorrect: sel === q.correctIndex
+        prompt: q.prompt,
+        selectedIndex: selIdx,
+        selectedLabel: LETTERS[selIdx],
+        selectedText: chosenOpt.text,
+        pointsEarned: pts,
+        feedback: chosenOpt.feedback || "",
+        correctIndex: fullCreditIdx,
+        correctLabel: fullCreditIdx >= 0 ? LETTERS[fullCreditIdx] : "?",
+        correctText: fullCreditOpt ? fullCreditOpt.text : "",
+        isCorrect: pts >= 1
       };
     });
 
-    const correctCount = resultPayload.qaReport.filter(r => r.isCorrect).length;
-    const finalScore = calculateDigitalScore(correctCount, accumulatedSeconds);
+    // Time penalty: (penaltyPerMinuteOverCutoff * minutes past targetMinutes), rounded to nearest 0.25
+    const elapsedMinutes = accumulatedSeconds / 60;
+    const minutesOver = Math.max(0, elapsedMinutes - (CONFIG.targetMinutes || 20));
+    const rate = Number(CONFIG.penaltyPerMinuteOverCutoff || 0);
+    const timePenalty = minutesOver > 0 ? roundToQuarter(minutesOver * rate) : 0;
 
-    resultPayload.rawCorrect = correctCount;
+    // Enforce strict minimum score of 0 / totalQ
+    const rawTotal = rawCorrect + partialCredit - timePenalty;
+    const finalScore = Math.max(0, Math.round(rawTotal * 100) / 100);
+    const scorePercent = totalQ > 0 ? Math.round((finalScore / totalQ) * 100) : 0;
+
+    resultPayload.mode = "digital";
+    resultPayload.totalQuestions = totalQ;
+    resultPayload.rawCorrect = rawCorrect;
+    resultPayload.partialCredit = Math.round(partialCredit * 100) / 100;
+    resultPayload.timePenalty = timePenalty;
+    resultPayload.finalScore = finalScore;
+    resultPayload.scorePercent = scorePercent;
     resultPayload.elapsedSeconds = accumulatedSeconds;
     resultPayload.formattedTime = formatSeconds(accumulatedSeconds);
-    resultPayload.finalScore = finalScore;
-    resultPayload.passingScore = CONFIG.passingScore;
-    resultPayload.passed = (finalScore >= CONFIG.passingScore);
 
+    populateScoringDetailsScreen();
     displayResultsScreen();
   }
 
   // --- Print assessment flow ---
   function submitPrintScore() {
     const rawVal = document.getElementById("manual-score-input").value.trim();
+    const totalQ = CONFIG.questions.length || 6;
     if (rawVal === "" || isNaN(Number(rawVal))) {
       alert("Please enter your numerical score from the self-scoring guide.");
       return;
     }
-    const score = Number(rawVal);
+    const clampedScore = Math.min(totalQ, Math.max(0, Number(rawVal)));
+    const scorePercent = totalQ > 0 ? Math.round((clampedScore / totalQ) * 100) : 0;
+
     resultPayload.mode = "print";
-    resultPayload.finalScore = score;
-    resultPayload.passingScore = CONFIG.passingScore;
-    resultPayload.passed = (score >= CONFIG.passingScore);
+    resultPayload.totalQuestions = totalQ;
     resultPayload.rawCorrect = null;
+    resultPayload.partialCredit = null;
+    resultPayload.timePenalty = null;
+    resultPayload.finalScore = clampedScore;
+    resultPayload.scorePercent = scorePercent;
     resultPayload.elapsedSeconds = null;
     resultPayload.formattedTime = null;
     resultPayload.qaReport = [];
 
     resetShareFormUI();
+    populateScoringDetailsScreen();
     displayResultsScreen();
   }
 
-  // --- Shared final results screen ---
+  // --- Results & 3-tier interpretation ---
   function displayResultsScreen() {
-    document.getElementById("res-final-score").textContent = resultPayload.finalScore;
+    const totalQ = resultPayload.totalQuestions;
 
     if (resultPayload.mode === "digital") {
-      document.getElementById("card-accuracy").style.display = "block";
-      document.getElementById("card-time").style.display = "block";
-      document.getElementById("res-accuracy").textContent = `${resultPayload.rawCorrect} / ${resultPayload.totalQuestions}`;
-      document.getElementById("res-time").textContent = resultPayload.formattedTime;
+      document.getElementById("res-correct").textContent = `${resultPayload.rawCorrect}/${totalQ}`;
+      document.getElementById("res-partial").textContent =
+        resultPayload.partialCredit > 0 ? `+${fmtNum(resultPayload.partialCredit)}` : "0";
+      document.getElementById("res-penalty").textContent =
+        resultPayload.timePenalty > 0 ? `-${fmtNum(resultPayload.timePenalty)}` : "0";
     } else {
-      document.getElementById("card-accuracy").style.display = "none";
-      document.getElementById("card-time").style.display = "none";
+      document.getElementById("res-correct").textContent = "N/A";
+      document.getElementById("res-partial").textContent = "N/A";
+      document.getElementById("res-penalty").textContent = "N/A";
     }
 
+    document.getElementById("res-score").textContent =
+      `${fmtNum(resultPayload.finalScore)}/${totalQ} = ${resultPayload.scorePercent}%`;
+
+    const strongCutoff = Number(CONFIG.strongCutoffPercent ?? 75);
+    const borderlineCutoff = Number(CONFIG.borderlineCutoffPercent ?? 55);
     const interpBox = document.getElementById("interpretation-box");
-    if (resultPayload.passed) {
-      interpBox.className = "callout pass";
-      resultPayload.summaryMessage = `Your score was ${resultPayload.finalScore} (at or above our benchmark of ${CONFIG.passingScore}), so you are likely a qualified applicant! Schedule the in-person test by calling or texting ${CONFIG.contactPhone}.`;
+
+    if (resultPayload.scorePercent >= strongCutoff) {
+      resultPayload.tier = "strong";
+      interpBox.className = "callout tier-strong";
+      resultPayload.summaryMessage =
+        `Your score indicates that your math skills are strongly suitable for the instructor position. If interested, please submit an application by following the link below (we also recommend submitting your score).`;
+    } else if (resultPayload.scorePercent >= borderlineCutoff) {
+      resultPayload.tier = "borderline";
+      interpBox.className = "callout tier-borderline";
+      resultPayload.summaryMessage =
+        `Your score falls near our target range, making this result too close to call on its own. While the proctored in-person test may prove challenging, taking it would still be worthwhile if you would like a definitive answer. If interested, please submit an application using the link below (we also recommend sharing your score).`;
     } else {
-      interpBox.className = "callout below";
-      resultPayload.summaryMessage = `${CONFIG.passingScore} is generally the minimum score we expect from qualified applicants, and your score was ${resultPayload.finalScore}. You are still welcome to schedule the in-person test by calling or texting ${CONFIG.contactPhone}, though it may prove challenging.`;
+      resultPayload.tier = "below";
+      interpBox.className = "callout tier-below";
+      resultPayload.summaryMessage =
+        `Your score is below the benchmark we typically see from candidates who pass the in-person test. You are still welcome to apply below if you feel this result did not reflect your ability, though the proctored exam may proove to be challenging.`;
     }
-    interpBox.innerHTML = `<strong>Score interpretation:</strong><p style="margin:8px 0 0; color:var(--structure);">${resultPayload.summaryMessage}</p>`;
+
+    interpBox.innerHTML =
+      `<strong>Score interpretation:</strong><p style="margin:6px 0 0; color:var(--structure);">${resultPayload.summaryMessage}</p>`;
 
     showScreen("screen-results");
   }
 
+  // --- Populate Scoring Details Screen ---
+  function populateScoringDetailsScreen() {
+    const timingBox = document.getElementById("timing-summary-callout");
+    const detailsContainer = document.getElementById("details-container");
+    detailsContainer.innerHTML = "";
+
+    if (resultPayload.mode === "print") {
+      timingBox.innerHTML =
+        `<strong>Printable self-scored assessment:</strong><p style="margin:6px 0 0;">You entered a self-graded score of <strong>${fmtNum(resultPayload.finalScore)}/${resultPayload.totalQuestions} (${resultPayload.scorePercent}%)</strong>. Refer to your downloaded answer key and self-scoring guide for per-question solutions and partial-credit rules.</p>`;
+      return;
+    }
+
+    const cutoffMins = CONFIG.targetMinutes || 20;
+    const rate = CONFIG.penaltyPerMinuteOverCutoff || 0;
+    const penaltyText = resultPayload.timePenalty > 0
+      ? `-${fmtNum(resultPayload.timePenalty)} points (${fmtNum(rate)} pts/min past ${cutoffMins}:00, rounded to the nearest 0.25)`
+      : `0 points (completed within the ${cutoffMins}:00 target time)`;
+
+    timingBox.innerHTML =
+      `<strong>Timing and formula summary:</strong>
+       <p style="margin:6px 0 0;">Elapsed time: <strong>${resultPayload.formattedTime}</strong> &bull; Time penalty: <strong>${penaltyText}</strong><br/>
+       Calculation: <strong>${resultPayload.rawCorrect}</strong> full-credit + <strong>${fmtNum(resultPayload.partialCredit)}</strong> partial credit &minus; <strong>${fmtNum(resultPayload.timePenalty)}</strong> time penalty = <strong>${fmtNum(resultPayload.finalScore)}/${resultPayload.totalQuestions} (${resultPayload.scorePercent}%)</strong> <em>(minimum score 0/${resultPayload.totalQuestions})</em>.</p>`;
+
+    resultPayload.qaReport.forEach(item => {
+      const card = document.createElement("div");
+      let creditClass = "zero-credit";
+      let badgeLabel = "+0 pts";
+      if (item.pointsEarned >= 1) {
+        creditClass = "full-credit";
+        badgeLabel = "+1 pt (correct)";
+      } else if (item.pointsEarned > 0) {
+        creditClass = "partial-credit";
+        badgeLabel = `+${fmtNum(item.pointsEarned)} pts (partial credit)`;
+      }
+
+      card.className = `detail-item ${creditClass}`;
+
+      let answerSummaryHtml = `<div><strong>Your answer:</strong> (${item.selectedLabel}) ${item.selectedText}</div>`;
+      if (!item.isCorrect) {
+        answerSummaryHtml += `<div style="margin-top:4px;"><strong>Full-credit answer:</strong> (${item.correctLabel}) ${item.correctText}</div>`;
+      }
+
+      const feedbackHtml = (!item.isCorrect && item.feedback)
+        ? `<div class="detail-feedback"><strong>Note:</strong> ${item.feedback}</div>`
+        : "";
+
+      card.innerHTML = `
+        <div class="detail-header">
+          <span>Question ${item.number}</span>
+          <span class="detail-points">${badgeLabel}</span>
+        </div>
+        <div style="margin-bottom:8px;">${item.prompt}</div>
+        ${answerSummaryHtml}
+        ${feedbackHtml}
+      `;
+      detailsContainer.appendChild(card);
+    });
+
+    renderMath(document.getElementById("screen-scoring-details"));
+  }
+
   function resetShareFormUI() {
     const btn = document.getElementById("send-report-btn");
-    const statusEl = document.getElementById("share-status");
     btn.disabled = false;
-    btn.textContent = "Share score with hiring team";
-    statusEl.style.display = "none";
+    btn.textContent = "Submit";
   }
 
   // --- Voluntary post-score submission to hiring team ---
   async function sendVoluntaryReport() {
     const name = document.getElementById("applicant-name").value.trim();
-    const email = document.getElementById("applicant-email").value.trim();
-    const statusEl = document.getElementById("share-status");
     const btn = document.getElementById("send-report-btn");
 
-    if (!name && !email) {
-      alert("Please enter your name or email address so our hiring team knows who completed the assessment.");
+    if (!name) {
+      alert("Please enter your full name before clicking Submit.");
       return;
     }
     if (!CONFIG.appsScriptUrl || CONFIG.appsScriptUrl.includes("PASTE_YOUR_GOOGLE")) {
@@ -877,13 +1105,11 @@
     }
 
     btn.disabled = true;
-    btn.textContent = "Sending...";
-    statusEl.style.display = "none";
+    btn.textContent = "Submitting...";
 
     const payloadToSend = {
       ...resultPayload,
-      applicantName: name,
-      applicantEmail: email
+      applicantName: name
     };
 
     try {
@@ -893,16 +1119,11 @@
         body: JSON.stringify(payloadToSend)
       });
 
-      statusEl.style.display = "block";
-      statusEl.style.color = "#292929";
-      statusEl.textContent = `Sent! Your score report has been shared with ${CONFIG.companyName}.`;
       btn.textContent = "Shared";
     } catch (err) {
-      statusEl.style.display = "block";
-      statusEl.style.color = "#B63538";
-      statusEl.textContent = "There was a network issue sending your report. Please try again.";
+      alert("There was a network issue sharing your score. Please try again.");
       btn.disabled = false;
-      btn.textContent = "Share score with hiring team";
+      btn.textContent = "Submit";
     }
   }
 </script>
