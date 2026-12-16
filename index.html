@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mathnasium Instructor Assessment</title>
 
-  <!-- Custom Favicon: Upload "favicon.png" to your GitHub repo root to use your own logo. -->
-  <!-- Fallback data-URI SVG renders a branded #EF4A42 / #ECE82D "M+" icon if favicon.png isn't uploaded yet -->
-  <link id="site-favicon" rel="icon" type="image/png" href="favicon.png" />
-  <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23EF4A42'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23FFFFFF'%3EM%3C/text%3E%3Ccircle cx='51' cy='15' r='7' fill='%23ECE82D'/%3E%3C/svg%3E" />
+  <!-- Loads favicon.ico from your GitHub repo root (?v=2 busts old browser cache) -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2" />
 
   <!-- KaTeX for textbook-quality math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- External Configuration and Questions -->
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
 
   <style>
     :root {
@@ -333,7 +336,7 @@
   <!-- SCREEN 3A: Sequential Digital Questions -->
   <div id="screen-quiz" class="screen">
     <div class="quiz-header">
-      <span id="question-counter">Question 1 of 6</span>
+      <span id="question-counter">Question 1</span>
       <span class="timer-box">Time Elapsed: <span id="timer-display">00:00</span></span>
     </div>
 
@@ -446,119 +449,15 @@
 </div>
 
 <script>
-  // =========================================================================
-  // 1. CONFIGURATION — EDIT YOUR DETAILS, SCORING, AND QUESTIONS HERE
-  // =========================================================================
+  // Merge external files into internal CONFIG object
   const CONFIG = {
-    companyName: "Mathnasium of Okemos",
-    contactPhone: "(517) 347-3200",
-    appsScriptUrl: "https://script.google.com/macros/s/AKfycbwqsCNdgZR7RXpuJcRriV-QBj5BhiZJHFQwIXJMkacgNULn2UAqWV41ZJkd4jOGekrlcQ/exec",
-
-    // Links to your printable PDFs in the same GitHub repository
-    printableTestPdfUrl: "practice-test.pdf",
-    scoringGuidePdfUrl: "self-scoring-guide.pdf",
-
-    // Scoring & Timing parameters
-    passingScore: 70,
-    pointsPerCorrectAnswer: 15,
-    targetMinutes: 30,          // Screen 2 auto-calculates (targetMinutes * 1.5) rounded to nearest 5 mins
-    timeBonusOrPenaltyPerMin: 0,
-
-    // 6 Placeholder Questions, each with 8 Multiple-Choice Options (A through H)
-    questions: [
-      {
-        prompt: "Placeholder Question 1: Simplify the fraction \\( \\frac{36}{48} + \\frac{5}{12} \\) completely.",
-        options: [
-          "\\( \\frac{7}{6} \\)",
-          "\\( \\frac{41}{60} \\)",
-          "\\( \\frac{13}{12} \\)",
-          "\\( \\frac{5}{4} \\)",
-          "\\( \\frac{11}{12} \\)",
-          "\\( \\frac{14}{12} \\)",
-          "\\( 1 \\)",
-          "None of the above"
-        ],
-        correctIndex: 0
-      },
-      {
-        prompt: "Placeholder Question 2: Solve for \\( x \\) when \\( 3(2x - 5) = 4x + 7 \\).",
-        options: [
-          "\\( x = 1 \\)",
-          "\\( x = 4 \\)",
-          "\\( x = 6 \\)",
-          "\\( x = 11 \\)",
-          "\\( x = -4 \\)",
-          "\\( x = -11 \\)",
-          "\\( x = \\frac{11}{5} \\)",
-          "No real solution"
-        ],
-        correctIndex: 3
-      },
-      {
-        prompt: "Placeholder Question 3: Factor and find the positive root of \\( x^2 - 5x - 24 = 0 \\).",
-        options: [
-          "\\( 3 \\)",
-          "\\( 4 \\)",
-          "\\( 6 \\)",
-          "\\( 8 \\)",
-          "\\( 12 \\)",
-          "\\( 24 \\)",
-          "\\( 5 \\)",
-          "None of the above"
-        ],
-        correctIndex: 3
-      },
-      {
-        prompt: "Placeholder Question 4: Simplify \\( \\sqrt{72} - \\sqrt{18} \\).",
-        options: [
-          "\\( \\sqrt{54} \\)",
-          "\\( 3\\sqrt{2} \\)",
-          "\\( 6\\sqrt{2} \\)",
-          "\\( 9\\sqrt{2} \\)",
-          "\\( 2\\sqrt{3} \\)",
-          "\\( 3\\sqrt{6} \\)",
-          "\\( 6 \\)",
-          "None of the above"
-        ],
-        correctIndex: 1
-      },
-      {
-        prompt: "Placeholder Question 5: If \\( f(x) = 2x^2 - 3x + 1 \\), evaluate \\( f(-2) \\).",
-        options: [
-          "\\( -13 \\)",
-          "\\( -3 \\)",
-          "\\( 3 \\)",
-          "\\( 11 \\)",
-          "\\( 15 \\)",
-          "\\( 17 \\)",
-          "\\( 9 \\)",
-          "None of the above"
-        ],
-        correctIndex: 4
-      },
-      {
-        prompt: "Placeholder Question 6: Find the slope of the line perpendicular to \\( 4x - 6y = 12 \\).",
-        options: [
-          "\\( \\frac{2}{3} \\)",
-          "\\( -\\frac{2}{3} \\)",
-          "\\( \\frac{3}{2} \\)",
-          "\\( -\\frac{3}{2} \\)",
-          "\\( 4 \\)",
-          "\\( -6 \\)",
-          "\\( -\\frac{1}{4} \\)",
-          "Undefined"
-        ],
-        correctIndex: 3
-      }
-    ]
+    ...(window.APP_CONFIG || {}),
+    questions: window.ASSESSMENT_QUESTIONS || []
   };
 
-  // =========================================================================
-  // 2. APPLICATION STATE & LOGIC
-  // =========================================================================
   const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
   let currentQuestionIdx = 0;
-  let userSelections = new Array(CONFIG.questions.length).fill(null);
+  let userSelections = [];
   let timerInterval = null;
   let accumulatedSeconds = 0;
   let lastTickMs = null;
@@ -576,8 +475,12 @@
     qaReport: []
   };
 
-  // Initialize dynamic text, recommended time, and favicon fallback
   document.addEventListener("DOMContentLoaded", () => {
+    if (!window.APP_CONFIG || !window.ASSESSMENT_QUESTIONS) {
+      alert("Setup Error: Make sure both config.js and questions.js are uploaded in the same folder as index.html.");
+      return;
+    }
+
     document.getElementById("pdf-test-link").href = CONFIG.printableTestPdfUrl;
     document.getElementById("pdf-key-link").href = CONFIG.scoringGuidePdfUrl;
 
@@ -588,15 +491,6 @@
     // (targetMinutes * 1.5) rounded to the nearest 5 minutes
     const recommendedMins = Math.max(5, Math.round((CONFIG.targetMinutes * 1.5) / 5) * 5);
     document.getElementById("recommended-time-span").textContent = recommendedMins;
-
-    // Fallback to branded SVG favicon if favicon.png hasn't been uploaded to repo yet
-    const fav = document.getElementById("site-favicon");
-    const testImg = new Image();
-    testImg.onerror = () => {
-      fav.type = "image/svg+xml";
-      fav.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23EF4A42'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23FFFFFF'%3EM%3C/text%3E%3Ccircle cx='51' cy='15' r='7' fill='%23ECE82D'/%3E%3C/svg%3E";
-    };
-    testImg.src = "favicon.png";
   });
 
   function renderMath(element) {
@@ -624,7 +518,7 @@
     return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
   }
 
-  // --- Timer Controls (supports pausing/resuming if candidate steps back) ---
+  // --- Timer Controls ---
   function startOrResumeTimer() {
     if (timerInterval) clearInterval(timerInterval);
     lastTickMs = Date.now();
@@ -649,6 +543,7 @@
   // --- Digital Assessment Flow ---
   function startDigitalTest() {
     resultPayload.mode = "digital";
+    resultPayload.totalQuestions = CONFIG.questions.length;
     userSelections = new Array(CONFIG.questions.length).fill(null);
     currentQuestionIdx = 0;
     accumulatedSeconds = 0;
@@ -758,6 +653,7 @@
     resultPayload.elapsedSeconds = accumulatedSeconds;
     resultPayload.formattedTime = formatSeconds(accumulatedSeconds);
     resultPayload.finalScore = finalScore;
+    resultPayload.passingScore = CONFIG.passingScore;
     resultPayload.passed = (finalScore >= CONFIG.passingScore);
 
     displayResultsScreen();
@@ -773,6 +669,7 @@
     const score = Number(rawVal);
     resultPayload.mode = "print";
     resultPayload.finalScore = score;
+    resultPayload.passingScore = CONFIG.passingScore;
     resultPayload.passed = (score >= CONFIG.passingScore);
     resultPayload.rawCorrect = null;
     resultPayload.elapsedSeconds = null;
@@ -818,7 +715,7 @@
     statusEl.style.display = "none";
   }
 
-  // --- Voluntary Post-Score Submission to Hiring Team (Google Apps Script) ---
+  // --- Voluntary Post-Score Submission to Hiring Team ---
   async function sendVoluntaryReport() {
     const name = document.getElementById("applicant-name").value.trim();
     const email = document.getElementById("applicant-email").value.trim();
@@ -829,8 +726,8 @@
       alert("Please enter your name or email address so our hiring team knows who completed the assessment.");
       return;
     }
-    if (CONFIG.appsScriptUrl.includes("PASTE_YOUR_GOOGLE")) {
-      alert("Setup note: Paste your deployed Google Apps Script Web App URL into CONFIG.appsScriptUrl inside index.html.");
+    if (!CONFIG.appsScriptUrl || CONFIG.appsScriptUrl.includes("PASTE_YOUR_GOOGLE")) {
+      alert("Setup note: Paste your deployed Google Apps Script Web App URL into config.js.");
       return;
     }
 
