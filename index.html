@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mathnasium Instructor Assessment</title>
 
-  <!-- Loads favicon.ico from your GitHub repo root (?v=2 busts old browser cache) -->
+  <!-- Loads favicon.ico from your GitHub repo root -->
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=2" />
 
@@ -30,49 +30,71 @@
       --border: #D1D1D1;
     }
     * { box-sizing: border-box; }
+    html {
+      /* 35% larger than standard 16px base -> 21.6px */
+      font-size: 21.6px;
+    }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--structure);
-      line-height: 1.6;
-      padding: 28px 16px 60px;
+      /* 20% tighter than previous 1.6 line-height -> 1.28 */
+      line-height: 1.28;
+      padding: 24px 16px 48px;
     }
     .container {
-      max-width: 740px;
+      max-width: 880px;
+      width: 100%;
       margin: 0 auto;
       background: var(--card);
       border: 2px solid var(--structure);
       border-top: 8px solid var(--main);
       border-radius: 10px;
-      padding: 32px;
+      padding: 28px 32px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
     }
     h1, h2, h3 {
       margin-top: 0;
       color: var(--structure);
+      line-height: 1.18;
     }
-    h1 { font-size: 1.6rem; margin-bottom: 12px; line-height: 1.3; }
-    h2 { font-size: 1.38rem; margin-bottom: 12px; line-height: 1.3; }
+    h1 { font-size: 1.45rem; margin-bottom: 12px; }
+    h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    h3 { font-size: 1.08rem; margin-bottom: 8px; }
     p, li { color: var(--structure); }
-    ul, ol { padding-left: 22px; }
-    li { margin-bottom: 10px; }
+    p { margin: 0 0 12px; }
+    ul, ol { padding-left: 26px; margin: 0 0 14px; }
+    li { margin-bottom: 8px; }
 
-    .screen { display: none; }
-    .screen.active { display: block; }
+    /* Flex layout inside constant-height container keeps bottom buttons pinned consistently */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+    .screen.active {
+      display: flex;
+    }
+    .screen-body {
+      flex: 1;
+    }
 
-    /* Branded Accent Badge */
+    /* Branded accent badge */
     .badge {
       display: inline-block;
+      align-self: flex-start;
       background: var(--accent);
       color: var(--structure);
       border: 1.5px solid var(--structure);
       font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.02em;
+      font-size: 0.76rem;
+      letter-spacing: 0.01em;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     /* Top bar during digital test */
@@ -80,25 +102,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
       border-bottom: 2px solid var(--structure);
       font-weight: 700;
+      font-size: 0.92rem;
     }
     .timer-box {
       font-variant-numeric: tabular-nums;
       background: var(--structure);
       color: var(--accent);
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 6px;
+      white-space: nowrap;
     }
 
-    /* Question & 8 Multiple Choice Bubbles */
+    /* Question & 8 multiple choice bubbles */
     .question-prompt {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       color: var(--structure);
-      margin-bottom: 20px;
-      padding: 16px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
       background: var(--surface);
       border-radius: 8px;
       border: 1.5px solid var(--border);
@@ -107,9 +132,10 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
+      html { font-size: 18.5px; }
       .options-grid { grid-template-columns: 1fr; }
       .container { padding: 20px; }
     }
@@ -117,7 +143,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border: 2px solid var(--border);
       border-radius: 8px;
       cursor: pointer;
@@ -138,15 +164,15 @@
       display: none;
     }
     .bubble {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 2px solid var(--structure);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       flex-shrink: 0;
       color: var(--structure);
       background: #FFFFFF;
@@ -157,14 +183,16 @@
       color: #FFFFFF;
     }
 
-    /* Buttons & Navigation Row */
+    /* Buttons & pinned bottom navigation row */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-top: 26px;
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--border);
     }
     .btn-group-right {
       display: flex;
@@ -174,11 +202,13 @@
     }
     button, .btn-link {
       display: inline-block;
+      font-family: inherit;
       background: var(--main);
       color: #FFFFFF;
       border: 2px solid var(--main);
-      padding: 11px 20px;
-      font-size: 1rem;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      line-height: 1.2;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
@@ -221,24 +251,25 @@
 
     input[type="text"], input[type="email"], input[type="number"] {
       width: 100%;
-      padding: 10px 12px;
-      font-size: 1rem;
+      font-family: inherit;
+      padding: 9px 12px;
+      font-size: 0.92rem;
       color: var(--structure);
       border: 2px solid var(--border);
       border-radius: 6px;
-      margin-top: 6px;
-      margin-bottom: 14px;
+      margin-top: 5px;
+      margin-bottom: 12px;
     }
     input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus {
       outline: none;
       border-color: var(--main);
     }
 
-    /* Callout & Result Cards */
+    /* Callout & result cards */
     .callout {
-      padding: 18px 20px;
+      padding: 14px 18px;
       border-radius: 8px;
-      margin: 22px 0;
+      margin: 16px 0;
       border: 1.5px solid var(--structure);
       border-left: 7px solid var(--main);
       background: var(--surface);
@@ -254,9 +285,9 @@
     }
     .score-display {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin: 16px 0;
+      margin: 12px 0;
     }
     .stat-card {
       flex: 1;
@@ -264,22 +295,25 @@
       background: var(--surface);
       border: 2px solid var(--structure);
       border-radius: 8px;
-      padding: 14px;
+      padding: 10px 12px;
       text-align: center;
     }
     .stat-card .val {
-      font-size: 1.65rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--main);
+      line-height: 1.15;
     }
     .stat-card .lbl {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--structure);
+      margin-top: 4px;
     }
     .share-card {
-      margin-top: 28px;
-      padding: 20px;
+      margin-top: 18px;
+      margin-bottom: 16px;
+      padding: 16px 18px;
       border: 2px solid var(--structure);
       border-radius: 10px;
       background: var(--surface);
@@ -288,19 +322,21 @@
 </head>
 <body>
 
-<div class="container">
+<div class="container" id="app-container">
 
-  <!-- SCREEN 1: Main Page -->
+  <!-- SCREEN 1: Main page -->
   <div id="screen-welcome" class="screen active">
-    <span class="badge">Employment test practice</span>
-    <h1>Self assessment for suitability in the instructor position</h1>
-    <p>Before we interview applicants to our instructor position, we require a passing score on an in-person employment test. This online version is provided so that interested candidates can self-assess whether their math skills are at a level consistent with that test.</p>
-    <ul>
-      <li><strong>Representative difficulty:</strong> This assessment is designed to be at the same difficulty level as our employment test, but is shorter, is scored differently, and uses completely different questions.</li>
-      <li><strong>Not a requirement for applying:</strong> Taking this test is optional, but is recommended.</li>
-      <li><strong>Self-assessment:</strong> The only reason this test is provided is so that interested candidates can judge whether continuing in the application process would be worthwhile. Treat this as an actual test, score it with our guidelines, and follow the provided instructions. Inflating your score would be quite easy, but would only achieve a waste of your time in proceeding to the in-person (proctored) test.</li>
-      <li><strong>Anonymous, with choice to share:</strong> By default, this test doesn't collect names, email addresses, or IPs. If, after viewing your results, you would like to share your score with the hiring team at <span class="company-name-span"></span>, you will have the option to do so.</li>
-    </ul>
+    <div class="screen-body">
+      <span class="badge">Employment test practice</span>
+      <h1>Self assessment for suitability in the instructor position</h1>
+      <p>Before we interview applicants to our instructor position, we require a passing score on an in-person employment test. This online version is provided so that interested candidates can self-assess whether their math skills are at a level consistent with that test.</p>
+      <ul>
+        <li><strong>Representative difficulty:</strong> This assessment is designed to be at the same difficulty level as our employment test, but is shorter, is scored differently, and uses completely different questions.</li>
+        <li><strong>Not a requirement for applying:</strong> Taking this test is optional, but is recommended.</li>
+        <li><strong>Self-assessment:</strong> The only reason this test is provided is so that interested candidates can judge whether continuing in the application process would be worthwhile. Treat this as an actual test, score it with our guidelines, and follow the provided instructions. Inflating your score would be quite easy, but would only achieve a waste of your time in proceeding to the in-person (proctored) test.</li>
+        <li><strong>Anonymous, with choice to share:</strong> By default, this test doesn't collect names, email addresses, or IPs. If, after viewing your results, you would like to share your score with the hiring team at <span class="company-name-span"></span>, you will have the option to do so.</li>
+      </ul>
+    </div>
     <div class="btn-row">
       <div class="btn-group-right">
         <button onclick="showScreen('screen-instructions')">Continue &rarr;</button>
@@ -308,20 +344,22 @@
     </div>
   </div>
 
-  <!-- SCREEN 2: Practice Test Instructions -->
+  <!-- SCREEN 2: Practice test instructions -->
   <div id="screen-instructions" class="screen">
-    <span class="badge">Ready to start?</span>
-    <h2>Practice test instructions</h2>
-    <ul>
-      <li><strong>Calculators not permitted:</strong> Do not use computational aids.</li>
-      <li><strong>Simplify completely:</strong> Answers must be simplified as much as possible while retaining their accuracy.</li>
-      <li><strong>No rounding:</strong> Answers must be exact; not approximated nor rounded. If doing so requires including expressions involving variables, constants, or operators, they are required. Credit will not be given if rounded intermediate steps result in an inaccurate answer.</li>
-    </ul>
+    <div class="screen-body">
+      <span class="badge">Ready to start?</span>
+      <h2>Practice test instructions</h2>
+      <ul>
+        <li><strong>Calculators not permitted:</strong> Do not use computational aids.</li>
+        <li><strong>Simplify completely:</strong> Answers must be simplified as much as possible while retaining their accuracy.</li>
+        <li><strong>No rounding:</strong> Answers must be exact; not approximated nor rounded. If doing so requires including expressions involving variables, constants, or operators, they are required. Credit will not be given if rounded intermediate steps result in an inaccurate answer.</li>
+      </ul>
 
-    <div class="callout">
-      <strong>Test requirements / options:</strong>
-      <p style="margin: 10px 0;">A printable PDF version of the test is available, but requires manual scoring and timing. The online version will provide a timer and score results automatically.</p>
-      <p style="margin: 10px 0 0;">Whether proceeding with the online or printable version, it is recommended to <b>set aside at least <span id="recommended-time-span"></span> minutes,</b> and <b>have scrapwork space available</b> (paper and pencil).</p>
+      <div class="callout">
+        <strong>Test requirements / options:</strong>
+        <p style="margin: 8px 0;">A printable PDF version of the test is available, but requires manual scoring and timing. The online version will provide a timer and score results automatically.</p>
+        <p style="margin: 8px 0 0;">Whether proceeding with the online or printable version, it is recommended to <b>set aside at least <span id="recommended-time-span"></span> minutes,</b> and <b>have scrapwork space available</b> (paper and pencil).</p>
+      </div>
     </div>
 
     <div class="btn-row">
@@ -333,15 +371,17 @@
     </div>
   </div>
 
-  <!-- SCREEN 3A: Sequential Digital Questions -->
+  <!-- SCREEN 3A: Sequential digital questions -->
   <div id="screen-quiz" class="screen">
-    <div class="quiz-header">
-      <span id="question-counter">Question 1</span>
-      <span class="timer-box">Time Elapsed: <span id="timer-display">00:00</span></span>
-    </div>
+    <div class="screen-body">
+      <div class="quiz-header">
+        <span id="question-counter">Question 1</span>
+        <span class="timer-box">Time elapsed: <span id="timer-display">00:00</span></span>
+      </div>
 
-    <div id="question-prompt" class="question-prompt"></div>
-    <div id="options-container" class="options-grid"></div>
+      <div id="question-prompt" class="question-prompt"></div>
+      <div id="options-container" class="options-grid"></div>
+    </div>
 
     <div class="btn-row">
       <button class="btn-back" onclick="goBackFromQuestion()">&larr; Back</button>
@@ -351,20 +391,22 @@
     </div>
   </div>
 
-  <!-- SCREEN 3B-1: Print Version Download -->
+  <!-- SCREEN 3B-1: Print version download -->
   <div id="screen-print-download" class="screen">
-    <span class="badge">Printable PDFs — Step 1 of 2</span>
-    <h2>Download &amp; Take the Practice Test</h2>
-    <p>Follow these steps to complete the printable version:</p>
-    <ol>
-      <li>Download and print the practice assessment PDF below.</li>
-      <li>Set a stopwatch or count-up timer starting at <strong>00:00</strong> when you begin Question 1.</li>
-      <li>Work through all questions without computational aids. Note your total elapsed time when finished.</li>
-      <li>Return to this page and click <strong>Continue &rarr;</strong> to access the self-scoring guide.</li>
-    </ol>
+    <div class="screen-body">
+      <span class="badge">Printable PDFs — step 1 of 2</span>
+      <h2>Download and take the practice test</h2>
+      <p>Follow these steps to complete the printable version:</p>
+      <ol>
+        <li>Download and print the practice assessment PDF below.</li>
+        <li>Set a stopwatch or count-up timer starting at <strong>00:00</strong> when you begin question 1.</li>
+        <li>Work through all questions without computational aids. Note your total elapsed time when finished.</li>
+        <li>Return to this page and click <strong>Continue &rarr;</strong> to access the self-scoring guide.</li>
+      </ol>
 
-    <div style="margin: 20px 0;">
-      <a id="pdf-test-link" href="#" target="_blank" rel="noopener" class="btn-link">Download Practice Test (PDF)</a>
+      <div style="margin: 18px 0;">
+        <a id="pdf-test-link" href="#" target="_blank" rel="noopener" class="btn-link">Download practice test (PDF)</a>
+      </div>
     </div>
 
     <div class="btn-row">
@@ -375,20 +417,22 @@
     </div>
   </div>
 
-  <!-- SCREEN 3B-2: Print Self-Scoring Guide & Manual Score Entry -->
+  <!-- SCREEN 3B-2: Print self-scoring guide & manual score entry -->
   <div id="screen-print-score" class="screen">
-    <span class="badge">Printable PDFs — Step 2 of 2</span>
-    <h2>Score Your Assessment</h2>
-    <p>Download the Answer Key &amp; Self-Scoring Guide below to calculate your final score.</p>
+    <div class="screen-body">
+      <span class="badge">Printable PDFs — step 2 of 2</span>
+      <h2>Score your assessment</h2>
+      <p>Download the answer key and self-scoring guide below to calculate your final score.</p>
 
-    <div style="margin: 20px 0;">
-      <a id="pdf-key-link" href="#" target="_blank" rel="noopener" class="btn-link btn-secondary">Download Answer Key &amp; Self-Scoring Guide (PDF)</a>
+      <div style="margin: 18px 0;">
+        <a id="pdf-key-link" href="#" target="_blank" rel="noopener" class="btn-link btn-secondary">Download answer key and self-scoring guide (PDF)</a>
+      </div>
+
+      <hr style="border:none; border-top:1.5px solid var(--border); margin: 20px 0;" />
+
+      <label for="manual-score-input"><strong>Enter your final calculated score below:</strong></label>
+      <input type="number" id="manual-score-input" placeholder="e.g. 85" step="any" />
     </div>
-
-    <hr style="border:none; border-top:1.5px solid var(--border); margin: 24px 0;" />
-
-    <label for="manual-score-input"><strong>Enter your final calculated score below:</strong></label>
-    <input type="number" id="manual-score-input" placeholder="e.g. 85" step="any" />
 
     <div class="btn-row">
       <button class="btn-back" onclick="showScreen('screen-print-download')">&larr; Back</button>
@@ -398,46 +442,48 @@
     </div>
   </div>
 
-  <!-- SCREEN 4: Score Report & Optional Sharing with Hiring Team -->
+  <!-- SCREEN 4: Score report & optional sharing with hiring team -->
   <div id="screen-results" class="screen">
-    <span class="badge">Assessment Complete</span>
-    <h2>Your Self-Assessment Results</h2>
+    <div class="screen-body">
+      <span class="badge">Assessment complete</span>
+      <h2>Your self-assessment results</h2>
 
-    <div class="score-display">
-      <div class="stat-card">
-        <div class="val" id="res-final-score">--</div>
-        <div class="lbl">Final Score</div>
-      </div>
-      <div class="stat-card" id="card-accuracy">
-        <div class="val" id="res-accuracy">--</div>
-        <div class="lbl">Correct Answers</div>
-      </div>
-      <div class="stat-card" id="card-time">
-        <div class="val" id="res-time">--</div>
-        <div class="lbl">Elapsed Time</div>
-      </div>
-    </div>
-
-    <div id="interpretation-box" class="callout"></div>
-
-    <!-- Voluntary Post-Score Opt-In Box (Hiring Team Only) -->
-    <div class="share-card">
-      <h3 style="font-size:1.1rem; margin-bottom:6px;">Optional: Share Your Score with <span class="company-name-span"></span></h3>
-      <p style="margin-top:0; font-size:0.93rem;">
-        Your results have <strong>not</strong> been sent anywhere. Close this tab now to keep your score completely anonymous, or enter your details below if you would like to share this report with the hiring team at <span class="company-name-span"></span>.
-      </p>
-
-      <div id="share-form">
-        <div style="margin-top: 12px;">
-          <label for="applicant-name" style="font-size:0.9rem; font-weight:700;">Your Name (optional if entering email):</label>
-          <input type="text" id="applicant-name" placeholder="Jane Doe" />
-
-          <label for="applicant-email" style="font-size:0.9rem; font-weight:700;">Your Email Address (optional if entering name):</label>
-          <input type="email" id="applicant-email" placeholder="jane@example.com" />
+      <div class="score-display">
+        <div class="stat-card">
+          <div class="val" id="res-final-score">--</div>
+          <div class="lbl">Final score</div>
         </div>
+        <div class="stat-card" id="card-accuracy">
+          <div class="val" id="res-accuracy">--</div>
+          <div class="lbl">Correct answers</div>
+        </div>
+        <div class="stat-card" id="card-time">
+          <div class="val" id="res-time">--</div>
+          <div class="lbl">Elapsed time</div>
+        </div>
+      </div>
 
-        <button id="send-report-btn" onclick="sendVoluntaryReport()">Share Score with Hiring Team</button>
-        <p id="share-status" style="margin-top:12px; font-weight:700; display:none;"></p>
+      <div id="interpretation-box" class="callout"></div>
+
+      <!-- Voluntary post-score opt-in box (hiring team only) -->
+      <div class="share-card">
+        <h3>Optional: share your score with <span class="company-name-span"></span></h3>
+        <p style="font-size:0.9rem;">
+          Your results have <strong>not</strong> been sent anywhere. Close this tab now to keep your score completely anonymous, or enter your details below if you would like to share this report with the hiring team at <span class="company-name-span"></span>.
+        </p>
+
+        <div id="share-form">
+          <div style="margin-top: 10px;">
+            <label for="applicant-name" style="font-size:0.88rem; font-weight:700;">Your name (optional if entering email):</label>
+            <input type="text" id="applicant-name" placeholder="Jane Doe" />
+
+            <label for="applicant-email" style="font-size:0.88rem; font-weight:700;">Your email address (optional if entering name):</label>
+            <input type="email" id="applicant-email" placeholder="jane@example.com" />
+          </div>
+
+          <button id="send-report-btn" onclick="sendVoluntaryReport()">Share score with hiring team</button>
+          <p id="share-status" style="margin-top:10px; margin-bottom:0; font-weight:700; display:none;"></p>
+        </div>
       </div>
     </div>
 
@@ -477,7 +523,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     if (!window.APP_CONFIG || !window.ASSESSMENT_QUESTIONS) {
-      alert("Setup Error: Make sure both config.js and questions.js are uploaded in the same folder as index.html.");
+      alert("Setup error: make sure both config.js and questions.js are uploaded in the same folder as index.html.");
       return;
     }
 
@@ -491,7 +537,98 @@
     // (targetMinutes * 1.5) rounded to the nearest 5 minutes
     const recommendedMins = Math.max(5, Math.round((CONFIG.targetMinutes * 1.5) / 5) * 5);
     document.getElementById("recommended-time-span").textContent = recommendedMins;
+
+    // Wait briefly for KaTeX scripts to finish loading, then calibrate constant box height
+    window.addEventListener("load", () => {
+      calibrateUniformBoxHeight();
+    });
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(calibrateUniformBoxHeight, 150);
+    });
   });
+
+  // Measures every screen (including longest question & full results view), adds 10%,
+  // and locks .container to a constant height so the box never shifts size between pages.
+  function calibrateUniformBoxHeight() {
+    const container = document.getElementById("app-container");
+    const screens = Array.from(document.querySelectorAll(".screen"));
+    const currentlyActive = document.querySelector(".screen.active");
+
+    // Temporarily populate quiz & results screens with realistic worst-case content if empty
+    const promptEl = document.getElementById("question-prompt");
+    const optionsEl = document.getElementById("options-container");
+    const interpEl = document.getElementById("interpretation-box");
+
+    const savedPrompt = promptEl.innerHTML;
+    const savedOptions = optionsEl.innerHTML;
+    const savedInterp = interpEl.innerHTML;
+    const savedInterpClass = interpEl.className;
+
+    // Find question with longest combined text to size the quiz screen accurately
+    if (CONFIG.questions.length > 0 && optionsEl.children.length === 0) {
+      let longestQ = CONFIG.questions[0];
+      let maxLen = 0;
+      CONFIG.questions.forEach(q => {
+        const len = (q.prompt || "").length + (q.options || []).join("").length;
+        if (len > maxLen) {
+          maxLen = len;
+          longestQ = q;
+        }
+      });
+      promptEl.innerHTML = longestQ.prompt;
+      optionsEl.innerHTML = longestQ.options.map((opt, i) => `
+        <label class="option-label">
+          <span class="bubble">${LETTERS[i] || i + 1}</span>
+          <span class="opt-text">${opt}</span>
+        </label>
+      `).join("");
+      renderMath(document.getElementById("screen-quiz"));
+    }
+
+    if (!savedInterp) {
+      interpEl.className = "callout below";
+      interpEl.innerHTML = `<strong>Score interpretation:</strong><p style="margin:8px 0 0;">${CONFIG.passingScore} is generally the minimum score we expect from qualified applicants, and your score was 0. You are still welcome to schedule the in-person test by calling or texting ${CONFIG.contactPhone}, though it may prove challenging.</p>`;
+    }
+
+    // Unlock height to measure natural height of each screen
+    container.style.minHeight = "0px";
+    const style = window.getComputedStyle(container);
+    const verticalChrome =
+      parseFloat(style.paddingTop) +
+      parseFloat(style.paddingBottom) +
+      parseFloat(style.borderTopWidth) +
+      parseFloat(style.borderBottomWidth);
+
+    let maxScreenHeight = 0;
+    screens.forEach(s => s.classList.remove("active"));
+
+    screens.forEach(screen => {
+      screen.classList.add("active");
+      renderMath(screen);
+      const needed = screen.scrollHeight + verticalChrome;
+      if (needed > maxScreenHeight) {
+        maxScreenHeight = needed;
+      }
+      screen.classList.remove("active");
+    });
+
+    // Restore original screen and temporary DOM contents
+    promptEl.innerHTML = savedPrompt;
+    optionsEl.innerHTML = savedOptions;
+    interpEl.innerHTML = savedInterp;
+    interpEl.className = savedInterpClass;
+
+    if (currentlyActive) {
+      currentlyActive.classList.add("active");
+    }
+
+    // Apply max needed height + 10%
+    const targetHeight = Math.ceil(maxScreenHeight * 1.10);
+    container.style.minHeight = `${targetHeight}px`;
+  }
 
   function renderMath(element) {
     if (window.renderMathInElement) {
@@ -518,7 +655,7 @@
     return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
   }
 
-  // --- Timer Controls ---
+  // --- Timer controls ---
   function startOrResumeTimer() {
     if (timerInterval) clearInterval(timerInterval);
     lastTickMs = Date.now();
@@ -540,7 +677,7 @@
     }
   }
 
-  // --- Digital Assessment Flow ---
+  // --- Digital assessment flow ---
   function startDigitalTest() {
     resultPayload.mode = "digital";
     resultPayload.totalQuestions = CONFIG.questions.length;
@@ -659,7 +796,7 @@
     displayResultsScreen();
   }
 
-  // --- Print Assessment Flow ---
+  // --- Print assessment flow ---
   function submitPrintScore() {
     const rawVal = document.getElementById("manual-score-input").value.trim();
     if (rawVal === "" || isNaN(Number(rawVal))) {
@@ -680,7 +817,7 @@
     displayResultsScreen();
   }
 
-  // --- Shared Final Results Screen ---
+  // --- Shared final results screen ---
   function displayResultsScreen() {
     document.getElementById("res-final-score").textContent = resultPayload.finalScore;
 
@@ -702,7 +839,7 @@
       interpBox.className = "callout below";
       resultPayload.summaryMessage = `${CONFIG.passingScore} is generally the minimum score we expect from qualified applicants, and your score was ${resultPayload.finalScore}. You are still welcome to schedule the in-person test by calling or texting ${CONFIG.contactPhone}, though it may prove challenging.`;
     }
-    interpBox.innerHTML = `<strong>Score Interpretation:</strong><p style="margin:8px 0 0; color:var(--structure);">${resultPayload.summaryMessage}</p>`;
+    interpBox.innerHTML = `<strong>Score interpretation:</strong><p style="margin:8px 0 0; color:var(--structure);">${resultPayload.summaryMessage}</p>`;
 
     showScreen("screen-results");
   }
@@ -711,11 +848,11 @@
     const btn = document.getElementById("send-report-btn");
     const statusEl = document.getElementById("share-status");
     btn.disabled = false;
-    btn.textContent = "Share Score with Hiring Team";
+    btn.textContent = "Share score with hiring team";
     statusEl.style.display = "none";
   }
 
-  // --- Voluntary Post-Score Submission to Hiring Team ---
+  // --- Voluntary post-score submission to hiring team ---
   async function sendVoluntaryReport() {
     const name = document.getElementById("applicant-name").value.trim();
     const email = document.getElementById("applicant-email").value.trim();
@@ -727,7 +864,7 @@
       return;
     }
     if (!CONFIG.appsScriptUrl || CONFIG.appsScriptUrl.includes("PASTE_YOUR_GOOGLE")) {
-      alert("Setup note: Paste your deployed Google Apps Script Web App URL into config.js.");
+      alert("Setup note: paste your deployed Google Apps Script web app URL into config.js.");
       return;
     }
 
@@ -757,7 +894,7 @@
       statusEl.style.color = "#B63538";
       statusEl.textContent = "There was a network issue sending your report. Please try again.";
       btn.disabled = false;
-      btn.textContent = "Share Score with Hiring Team";
+      btn.textContent = "Share score with hiring team";
     }
   }
 </script>
