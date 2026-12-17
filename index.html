@@ -31,7 +31,7 @@
       --accent: #ECE82D;      /* Accents */
       --bg: #969696;          /* Backgrounds */
       --card: #FFFFFF;
-      --surface: #F4F4F4;
+      --surface: #F1F5BA;
       --border: #D1D1D1;
     }
     * { box-sizing: border-box; }
@@ -283,7 +283,7 @@
       background: var(--surface);
     }
     .callout.tier-strong {
-      background: #FFFDF0;
+      background: #BEF5BA;
       border-left-color: var(--structure);
       box-shadow: inset 0 0 0 2px var(--accent);
     }
@@ -360,7 +360,7 @@
     }
     .detail-item.full-credit {
       border-left: 6px solid var(--structure);
-      background: #FFFDF0;
+      background: #BEF5BA;
     }
     .detail-item.partial-credit {
       border-left: 6px solid var(--main);
@@ -1053,7 +1053,7 @@
     timingBox.innerHTML =
       `<strong>Timing and formula summary:</strong>
        <p style="margin:6px 0 0;">Elapsed time: <strong>${resultPayload.formattedTime}</strong> &bull; Time penalty: <strong>${penaltyText}</strong><br/>
-       Calculation: <strong>${resultPayload.rawCorrect}</strong> full-credit + <strong>${fmtNum(resultPayload.partialCredit)}</strong> partial credit &minus; <strong>${fmtNum(resultPayload.timePenalty)}</strong> time penalty = <strong>${fmtNum(resultPayload.finalScore)}/${resultPayload.totalQuestions} (${resultPayload.scorePercent}%)</strong> <em>(minimum score 0/${resultPayload.totalQuestions})</em>.</p>`;
+       Calculation: <strong>${resultPayload.rawCorrect}</strong> full-credit + <strong>${fmtNum(resultPayload.partialCredit)}</strong> partial credit &minus; <strong>${fmtNum(resultPayload.timePenalty)}</strong> time penalty = <strong>${fmtNum(resultPayload.finalScore)}/${resultPayload.totalQuestions} (${resultPayload.scorePercent}%)</strong></p>`;
 
     resultPayload.qaReport.forEach(item => {
       const card = document.createElement("div");
