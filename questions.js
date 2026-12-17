@@ -3,11 +3,12 @@
 //
 // Structure for each question:
 // - prompt: Question text (wrap inline LaTeX in \( ... \) and block in \[ ... \])
+// - optional correctDisplay: Extra note appended to "Full-credit answer:" in Scoring details
 // - options: Array of 8 objects (A through H):
 //     {
 //       text: "Answer text",
 //       points: 1 (exact correct answer) OR 0 / 0.25 / 0.5 / 0.75 (partial/zero credit),
-//       feedback: "Explanation shown in Scoring details if selected"
+//       feedback: "Brief phrase shown after 'Most likely mistake:' if selected"
 //     }
 // ============================================================================
 
@@ -18,17 +19,17 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "\\( 41\\frac{2}{3}\\% \\)",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Found \\( 12\\frac{1}{2}\\% \\) of \\( 3\\frac{1}{3} \\) without dividing by \\( 4\\frac{1}{6} \\)"
       },
       {
         text: "\\( 0.1 \\)",
         points: 0.75,
-        feedback: "Placeholder explanation."
+        feedback: "Left final answer as a decimal instead of converting to a percent"
       },
       {
         text: "\\( \\frac{5}{32} \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Took \\( 12\\frac{1}{2}\\% \\) of \\( 4\\frac{1}{6} \\) divided by \\( 3\\frac{1}{3} \\), and left as a fraction"
       },
       {
         text: "\\( 10\\% \\)",
@@ -38,22 +39,22 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "\\( 12\\frac{1}{2}\\% \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Repeated the percent from the prompt without comparing the two quantities"
       },
       {
         text: "\\( \\frac{1}{10} \\)",
         points: 0.75,
-        feedback: "Placeholder explanation."
+        feedback: "Left final answer as a fraction instead of converting to a percent"
       },
       {
         text: "\\( 1\\% \\)",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Multiplied \\( 0.1 \\) (or \\( \\frac{1}{10} \\)) by \\( 10 \\) instead of \\( 100 \\) when converting to a percent"
       },
       {
         text: "None of these",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Arithmetic or improper-fraction conversion error"
       }
     ]
   },
@@ -63,27 +64,27 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "\\( -\\frac{4}{3} \\text{ and } 12 \\)",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Solved for \\( x^2 \\) without taking square roots to solve for \\( x \\)"
       },
       {
         text: "\\( \\pm\\sqrt{12} \\)",
         points: 0.5,
-        feedback: "Placeholder explanation."
+        feedback: "Did not simplify \\( \\sqrt{12} \\) to \\( 2\\sqrt{3} \\)"
       },
       {
         text: "No real solutions",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Factoring or sign error eliminated the positive \\( x^2 = 12 \\) root"
       },
       {
         text: "\\( \\pm\\frac{2i\\sqrt{3}}{3} \\text{ and } \\pm 2\\sqrt{3} \\)",
         points: 0.5,
-        feedback: "Placeholder explanation."
+        feedback: "Included imaginary roots when asked for real solutions only"
       },
       {
         text: "\\( 0 \\text{ and } \\pm\\frac{4\\sqrt{6}}{3} \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Treated right-hand side as \\( 0 \\) instead of \\( 48 \\)"
       },
       {
         text: "\\( \\pm 2\\sqrt{3} \\)",
@@ -93,52 +94,53 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "\\( \\pm\\sqrt{6} \\text{ and } \\pm\\frac{\\sqrt{66}}{3} \\)",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Added \\( 48 \\) instead of subtracting when moving it to the left-hand side"
       },
       {
         text: "None of these",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Factoring or radical-simplification error"
       }
     ]
   },
   {
     prompt: "Find all real solutions for \\( x \\): \\[ \\frac{x}{x + 4} - \\frac{2}{1 - x} = \\frac{10}{x^2 + 3x - 4} \\]",
+    correctDisplay: "\\( (x = -2) \\)",
     options: [
       {
         text: "\\( -3 \\text{ and } 6 \\)",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Treated \\( 1 - x \\) as \\( x - 1 \\) without flipping the subtraction sign (sole valid solution is \\( x = -2 \\))"
       },
       {
         text: "\\( 1 \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Kept only the extraneous root \\( x = 1 \\) and missed \\( x = -2 \\)"
       },
       {
         text: "\\( -3 \\text{ and } 2 \\)",
         points: 0.5,
-        feedback: "Placeholder explanation."
+        feedback: "Did not distribute \\( 2 \\) to \\( +4 \\) in \\( 2(x + 4) \\) when clearing denominators (sole valid solution is \\( x = -2 \\))"
       },
       {
         text: "No real solutions",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Rejected valid root \\( x = -2 \\), or made a sign error yielding a negative discriminant"
       },
       {
         text: "\\( -2 \\text{ and } 1 \\)",
         points: 0.75,
-        feedback: "Placeholder explanation."
+        feedback: "Did not exclude extraneous solution \\( x = 1 \\) (sole valid solution is \\( x = -2 \\))"
       },
       {
         text: "\\( -4 \\text{ and } 1 \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Found domain restrictions (zeros of denominator) instead of solving the equation (sole valid solution is \\( x = -2 \\))"
       },
       {
         text: "\\( 6 \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Missed sign reversal on \\( 1 - x \\) and dropped one root of the resulting quadratic (sole valid solution is \\( x = -2 \\))"
       },
       {
         text: "None of these",
@@ -153,7 +155,7 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "\\( \\left(\\frac{14}{3}, \\frac{1}{2}\\right) \\)",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Inverted slope formula (\\( \\frac{\\Delta x}{\\Delta y} \\) instead of \\( \\frac{\\Delta y}{\\Delta x} \\))"
       },
       {
         text: "\\( (8, -2) \\)",
@@ -163,32 +165,32 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "\\( (2, 8) \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Swapped \\( x \\) and \\( y \\) coordinates and dropped negative sign on \\( -2 \\)"
       },
       {
         text: "\\( \\left(\\frac{8}{17}, \\frac{62}{17}\\right) \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Used positive slope \\( +\\frac{2}{3} \\) instead of \\( -\\frac{2}{3} \\) with a point-slope sign error"
       },
       {
         text: "\\( (88, -62) \\)",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Reversed signs in point-slope form (got \\( 2x + 3y = -10 \\) instead of \\( 2x + 3y = 10 \\))"
       },
       {
         text: "\\( (8, 10) \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Sign or arithmetic error when substituting \\( x = 8 \\) back in to find \\( y \\)"
       },
       {
         text: "\\( \\left(\\frac{8}{3}, 2\\right) \\)",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Sign error produced \\( y = 2 \\) instead of \\( y = -2 \\) before solving \\( 3x + 4y = 16 \\) for \\( x \\)"
       },
       {
         text: "None of these",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Slope calculation or system-elimination arithmetic error"
       }
     ]
   },
@@ -198,22 +200,22 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "3 hr.",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Added the drain's rate instead of subtracting (or computed \\( 18 - 6 - 9 \\))"
       },
       {
         text: "13 min., 20 sec.",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Converted hourly rate \\( \\frac{2}{9} \\) directly to time without taking its reciprocal"
       },
       {
         text: "The tank will never fill",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Combined raw hours (\\( 6 + 9 - 18 \\)) instead of hourly unit rates"
       },
       {
         text: "4 hr., 50 min.",
         points: 0.75,
-        feedback: "Placeholder explanation."
+        feedback: "Treated \\( 0.5 \\) hours as \\( 50 \\) minutes instead of \\( 30 \\) minutes"
       },
       {
         text: "4 hr., 30 min.",
@@ -223,17 +225,17 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "12 hr., 51 min., \\( 25\\frac{5}{7} \\) sec.",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Added denominators directly when combining rates (\\( \\frac{1}{6} + \\frac{1}{9} = \\frac{2}{15} \\))"
       },
       {
         text: "9 hr.",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Subtracted Pipe B's rate instead of the drain's rate"
       },
       {
         text: "None of these",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Common-denominator or reciprocal-conversion error"
       }
     ]
   },
@@ -243,12 +245,12 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "20",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Compared \\( 3 \\to 9 \\) without scaling \\( 3:5 \\) to \\( 6:10 \\) first (or multiplied \\( 4 \\times 5 \\) instead of \\( 4 \\times 10 \\))"
       },
       {
         text: "36",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Found final red marbles instead of initial blue marbles"
       },
       {
         text: "40",
@@ -258,27 +260,27 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "8",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Solved \\( \\frac{3x + 12}{5x} = \\frac{9}{10} \\) for \\( x = 8 \\) without multiplying by \\( 5 \\)"
       },
       {
         text: "64",
         points: 0.25,
-        feedback: "Placeholder explanation."
+        feedback: "Found total initial marbles (\\( 24 + 40 \\)) instead of blue marbles only"
       },
       {
         text: "24",
         points: 0.5,
-        feedback: "Placeholder explanation."
+        feedback: "Found initial red marbles (\\( 3x \\)) instead of initial blue marbles (\\( 5x \\))"
       },
       {
         text: "25",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Multiplied initial blue ratio term (\\( 5 \\)) by an inaccurate scale factor (\\( 5 \\) instead of \\( 8 \\))"
       },
       {
         text: "None of these",
         points: 0,
-        feedback: "Placeholder explanation."
+        feedback: "Proportion setup or cross-multiplication error"
       }
     ]
   }
