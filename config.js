@@ -7,6 +7,7 @@ window.APP_CONFIG = {
   companyName: "Mathnasium of Okemos",
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbwqsCNdgZR7RXpuJcRriV-QBj5BhiZJHFQwIXJMkacgNULn2UAqWV41ZJkd4jOGekrlcQ/exec",
   applicationFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe7AP5SZRREQKgOceTN9GZkq0tPEw7AEOT5wMi1KaqMVKmfmQ/viewform",
+  indeedListingURL: "https://www.indeed.com/job/math-instructor-2340de88f50b7995"
 
   // Printable PDF filenames (uploaded to the same GitHub repository folder)
   printableTestPdfUrl: "practice-test.pdf",
