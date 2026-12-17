@@ -45,7 +45,7 @@
       background: var(--bg);
       color: var(--structure);
       line-height: 1.28;
-      padding: 24px 16px 48px;
+      padding: 16px 16px 24px;
     }
     strong, b {
       font-weight: 700;
@@ -58,7 +58,7 @@
       border: 2px solid var(--structure);
       border-top: 8px solid var(--main);
       border-radius: 10px;
-      padding: 28px 32px;
+      padding: 22px 28px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       display: flex;
       flex-direction: column;
@@ -794,7 +794,7 @@
       currentlyActive.classList.add("active");
     }
 
-    const targetHeight = Math.ceil(maxScreenHeight * 1.10);
+    const targetHeight = Math.min(990, Math.ceil(maxScreenHeight * 1.03));
     container.style.minHeight = `${targetHeight}px`;
   }
 
