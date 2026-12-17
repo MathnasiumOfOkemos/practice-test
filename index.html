@@ -69,9 +69,9 @@
       font-weight: 700;
       line-height: 1.2;
     }
-    h1 { font-size: 1.3rem; margin-bottom: 12px; }
-    h2 { font-size: 1.3rem; margin-bottom: 12px; }
-    h3 { font-size: 0.98rem; margin-bottom: 6px; }
+    h1 { font-size: 1.5rem; margin-bottom: 12px; }
+    h2 { font-size: 1.35rem; margin-bottom: 12px; }
+    h3 { font-size: 1.05rem; margin-bottom: 6px; }
     p, li { color: var(--structure); }
     p { margin: 0 0 12px; }
     ul, ol { padding-left: 24px; margin: 0 0 14px; }
@@ -98,7 +98,7 @@
       color: var(--structure);
       border: 1.5px solid var(--structure);
       font-weight: 700;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       letter-spacing: 0.01em;
       padding: 4px 12px;
       border-radius: 999px;
@@ -115,7 +115,7 @@
       margin-bottom: 16px;
       border-bottom: 2px solid var(--structure);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
     }
     .timer-box {
       font-variant-numeric: tabular-nums;
@@ -126,9 +126,36 @@
       white-space: nowrap;
     }
 
+    .quiz-progress-wrap {
+      margin-bottom: 14px;
+    }
+    .quiz-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--structure);
+      margin-bottom: 6px;
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--structure);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--main);
+      transition: width 0.2s ease;
+    }
+
     /* Question & 8 multiple choice bubbles */
     .question-prompt {
-      font-size: 0.98rem;
+      font-size: 1.06rem;
       color: var(--structure);
       margin-bottom: 18px;
       padding: 14px 16px;
@@ -175,7 +202,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.79rem;
+      font-size: 0.84rem;
       flex-shrink: 0;
       color: var(--structure);
       background: #FFFFFF;
@@ -215,7 +242,7 @@
       color: #FFFFFF;
       border: 2px solid var(--main);
       padding: 10px 18px;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       line-height: 1.2;
       font-weight: 700;
       border-radius: 8px;
@@ -261,7 +288,7 @@
       width: 100%;
       font-family: inherit;
       padding: 9px 12px;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       color: var(--structure);
       border: 2px solid var(--border);
       border-radius: 6px;
@@ -313,14 +340,14 @@
       justify-content: center;
     }
     .stat-card .val {
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--main);
       line-height: 1.15;
     }
     .stat-card .lbl {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--structure);
       margin-top: 4px;
@@ -383,14 +410,14 @@
       border-radius: 4px;
       background: var(--structure);
       color: #FFFFFF;
-      font-size: 0.75rem;
+      font-size: 0.82rem;
       white-space: nowrap;
     }
     .detail-feedback {
       margin-top: 6px;
       padding-top: 6px;
       border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.92rem;
     }
 
     @media (max-width: 680px) {
@@ -459,6 +486,16 @@
       <div class="quiz-header">
         <span id="question-counter">Question 1</span>
         <span class="timer-box">Time elapsed: <span id="timer-display">00:00</span></span>
+      </div>
+
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-meta">
+          <span id="progress-answered-label">0/6 questions answered</span>
+          <span id="progress-pct-label">0%</span>
+        </div>
+        <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
       </div>
 
       <div id="question-prompt" class="question-prompt"></div>
@@ -554,11 +591,11 @@
       <!-- Box 1: Optional score sharing -->
       <div class="action-card">
         <h3>Optional: Share your score with <span class="company-name-span"></span></h3>
-        <p style="font-size:0.85rem; margin-bottom:8px;">
+        <p style="font-size:0.9rem; margin-bottom:8px;">
           If you would like to share these results directly to the hiring team at <span class="company-name-span"></span>, type your name below, and click "Submit." Since this test was anonymous, if you would prefer to not share your results, simply close this tab without submitting.
         </p>
 
-        <label for="applicant-name" style="font-size:0.79rem; font-weight:700;">Full name</label>
+        <label for="applicant-name" style="font-size:0.86rem; font-weight:700;">Full name</label>
         <div class="inline-share-row">
           <input type="text" id="applicant-name" placeholder="Full name" />
           <button id="send-report-btn" onclick="sendVoluntaryReport()">Submit</button>
@@ -568,7 +605,7 @@
       <!-- Box 2: Optional application links (Google Form + Indeed) -->
       <div class="action-card" style="margin-bottom: 16px;">
         <h3>Optional: Apply for the instructor position</h3>
-        <p style="font-size:0.85rem; margin-bottom:10px;">
+        <p style="font-size:0.9rem; margin-bottom:10px;">
           If you would like to be contacted about scheduling an in-person test, please submit an application using <b><i>either</i></b> method below (if you have not already done so).
         </p>
         <div class="apply-btn-row">
@@ -808,6 +845,22 @@
     }
   }
 
+  function updateProgressBar() {
+    const total = CONFIG.questions.length || 6;
+    const answeredCount = userSelections.filter(sel => sel !== null).length;
+    const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+    const labelEl = document.getElementById("progress-answered-label");
+    const pctEl = document.getElementById("progress-pct-label");
+    const fillEl = document.getElementById("quiz-progress-fill");
+    const barEl = document.getElementById("quiz-progress-bar");
+
+    if (labelEl) labelEl.textContent = `${answeredCount}/${total} questions answered`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (fillEl) fillEl.style.width = `${pct}%`;
+    if (barEl) barEl.setAttribute("aria-valuenow", String(pct));
+  }
+
   // --- Digital assessment flow ---
   function startDigitalTest() {
     resultPayload.mode = "digital";
@@ -816,6 +869,7 @@
     currentQuestionIdx = 0;
     accumulatedSeconds = 0;
     document.getElementById("timer-display").textContent = "00:00";
+    updateProgressBar();
 
     resetShareFormUI();
     startOrResumeTimer();
@@ -848,6 +902,7 @@
         document.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
         label.classList.add("selected");
         userSelections[index] = optIdx;
+        updateProgressBar();
         document.getElementById("next-btn").disabled = false;
       });
       container.appendChild(label);
