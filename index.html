@@ -203,6 +203,11 @@
       gap: 12px;
       margin-left: auto;
     }
+    .apply-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
     button, .btn-link {
       display: inline-block;
       font-family: inherit;
@@ -560,13 +565,16 @@
         </div>
       </div>
 
-      <!-- Box 2: Optional application link -->
+      <!-- Box 2: Optional application links (Google Form + Indeed) -->
       <div class="action-card" style="margin-bottom: 16px;">
         <h3>Optional: Apply for the instructor position</h3>
         <p style="font-size:0.9rem; margin-bottom:10px;">
-          If you would like to be contacted about scheduling an in-person test, please submit an application (if you have not already done so).
+          If you would like to be contacted about scheduling an in-person test, please submit an application using <b><i>either</i></b> method below (if you have not already done so).
         </p>
-        <a id="apply-form-link" href="#" target="_blank" rel="noopener" class="btn-link btn-secondary">Open application form &nearr;</a>
+        <div class="apply-btn-row">
+          <a id="apply-form-link" href="#" target="_blank" rel="noopener" class="btn-link btn-secondary">Apply directly</a>
+          <a id="apply-indeed-link" href="#" target="_blank" rel="noopener" class="btn-link btn-secondary">Apply through Indeed</a>
+        </div>
       </div>
     </div>
 
@@ -638,6 +646,7 @@
     document.getElementById("pdf-test-link").href = CONFIG.printableTestPdfUrl;
     document.getElementById("pdf-key-link").href = CONFIG.scoringGuidePdfUrl;
     document.getElementById("apply-form-link").href = CONFIG.applicationFormUrl || "#";
+    document.getElementById("apply-indeed-link").href = CONFIG.indeedListingUrl || "#";
     document.getElementById("print-max-points-span").textContent = totalQ;
     document.querySelectorAll(".print-max-inline").forEach(el => { el.textContent = totalQ; });
     document.getElementById("manual-score-input").max = totalQ;
@@ -666,8 +675,7 @@
     });
   });
 
-  // Measures all screens (excluding the multi-question scrollable scoring-details review if taller,
-  // or measuring standard screens cleanly) and adds 10% so main workflow screens stay identical in size.
+  // Measures all core screens and adds 10% so main workflow screens stay identical in size.
   function calibrateUniformBoxHeight() {
     const container = document.getElementById("app-container");
     const coreScreens = [
@@ -1014,7 +1022,7 @@
       resultPayload.tier = "below";
       interpBox.className = "callout tier-below";
       resultPayload.summaryMessage =
-        `Your score is below the benchmark we typically see from candidates who pass the in-person test. You are still welcome to apply below if you feel this result did not reflect your ability, though the proctored exam may proove to be challenging.`;
+        `Your score is below the benchmark we typically see from candidates who pass the in-person test. You are still welcome to apply below if you feel this result did not reflect your ability, though the proctored exam may prove to be challenging.`;
     }
 
     interpBox.innerHTML =
