@@ -195,7 +195,7 @@ window.ASSESSMENT_QUESTIONS = [
     ]
   },
   {
-    prompt: "An empty water tank can be filled by Pipe A alone in 6 hours, or by Pipe B alone in 9 hours. A drain at the bottom can empty a full tank in 18 hours. If the tank starts completely empty and both pipes are turned on while the drain is accidentally left open, how long will it take to fill the tank?",
+    prompt: "An empty water tank can be filled by pipe A alone in 6 hours, or by pipe B alone in 9 hours. A drain at the bottom can empty a full tank in 18 hours. If the tank starts completely empty and both pipes are turned on while the drain is accidentally left open, how long will it take to fill the tank?",
     options: [
       {
         text: "3 hr.",
@@ -230,7 +230,7 @@ window.ASSESSMENT_QUESTIONS = [
       {
         text: "9 hr.",
         points: 0.25,
-        feedback: "Subtracted Pipe B's rate instead of the drain's rate"
+        feedback: "Subtracted pipe B's rate instead of the drain's rate"
       },
       {
         text: "None of these",
