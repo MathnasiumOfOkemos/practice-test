@@ -929,6 +929,7 @@
         correctIndex: fullCreditIdx,
         correctLabel: fullCreditIdx >= 0 ? LETTERS[fullCreditIdx] : "?",
         correctText: fullCreditOpt ? fullCreditOpt.text : "",
+        correctDisplay: q.correctDisplay || "",
         isCorrect: pts >= 1
       };
     });
@@ -1070,11 +1071,12 @@
 
       let answerSummaryHtml = `<div><strong>Your answer:</strong> (${item.selectedLabel}) ${item.selectedText}</div>`;
       if (!item.isCorrect) {
-        answerSummaryHtml += `<div style="margin-top:4px;"><strong>Full-credit answer:</strong> (${item.correctLabel}) ${item.correctText}</div>`;
+        const extra = item.correctDisplay ? ` ${item.correctDisplay}` : "";
+        answerSummaryHtml += `<div style="margin-top:4px;"><strong>Full-credit answer:</strong> (${item.correctLabel}) ${item.correctText}${extra}</div>`;
       }
 
       const feedbackHtml = (!item.isCorrect && item.feedback)
-        ? `<div class="detail-feedback"><strong>Note:</strong> ${item.feedback}</div>`
+        ? `<div class="detail-feedback"><strong>Most likely mistake:</strong> ${item.feedback}</div>`
         : "";
 
       card.innerHTML = `
