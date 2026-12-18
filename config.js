@@ -18,6 +18,6 @@ window.APP_CONFIG = {
   penaltyPerMinuteOverCutoff: 0.25, // Multiplied by minutes past targetMinutes, then rounded to nearest 0.25
 
   // Score interpretation percentage cutoffs (x% and y%)
-  strongCutoffPercent: 85,          // x%: at or above this percentage -> strongly suitable
-  borderlineCutoffPercent: 65       // y%: at or above this (and below x%) -> borderline / too close to call
+  strongCutoffPercent: 78,          // x%: at or above this percentage -> strongly suitable
+  borderlineCutoffPercent: 60       // y%: at or above this (and below x%) -> borderline / too close to call
 };
